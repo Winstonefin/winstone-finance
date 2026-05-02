@@ -6,31 +6,37 @@ const services = [
   {
     title: "Car Finance",
     description:
-      "Get behind the wheel today with 0 deposit car finance options tailored to fit your budget perfectly.",
+      "Get behind the wheel today with 0 deposit options tailored to fit your budget perfectly.",
     icon: Car,
     href: "/car-finance",
+    featured: true,
+    badge: "Most Popular",
     image:
-      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=700&h=480&fit=crop&crop=center&auto=format&q=80",
+      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=700&h=520&fit=crop&crop=center&auto=format&q=80",
     imageAlt: "Happy family with new car keys at a dealership",
   },
   {
     title: "Personal Loans",
     description:
-      "Secure personal loans with quick approvals and flexible repayment terms designed for your needs.",
+      "Quick approvals and flexible repayment terms for whatever life throws your way.",
     icon: Wallet,
     href: "/personal-loans",
+    featured: false,
+    badge: null,
     image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&h=480&fit=crop&crop=center&auto=format&q=80",
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&h=520&fit=crop&crop=center&auto=format&q=80",
     imageAlt: "Person reviewing loan options on a laptop",
   },
   {
     title: "Insurance",
     description:
-      "Enjoy peace of mind with comprehensive insurance solutions at competitive rates for every driver.",
+      "Comprehensive coverage at competitive rates so you drive away with complete peace of mind.",
     icon: ShieldCheck,
     href: "/insurance",
+    featured: false,
+    badge: null,
     image:
-      "https://images.unsplash.com/photo-1560472355-536de3962603?w=700&h=480&fit=crop&crop=center&auto=format&q=80",
+      "https://images.unsplash.com/photo-1560472355-536de3962603?w=700&h=520&fit=crop&crop=center&auto=format&q=80",
     imageAlt: "Couple reviewing insurance documents with an advisor",
   },
 ];
@@ -40,7 +46,7 @@ export default function ServicesSection() {
     <section id="services" className="relative bg-frost py-20 lg:py-28 overflow-hidden">
       {/* Subtle geometric background */}
       <div
-        className="absolute inset-0 opacity-[0.035]"
+        className="absolute inset-0 opacity-[0.03]"
         aria-hidden="true"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='92' viewBox='0 0 80 92'%3E%3Cpolygon fill='none' stroke='%231B4D2E' stroke-width='1.5' points='40 1 79 23 79 69 40 91 1 69 1 23'/%3E%3C/svg%3E")`,
@@ -49,57 +55,77 @@ export default function ServicesSection() {
       />
 
       <div className="relative max-w-[1280px] mx-auto px-6 lg:px-8">
+
         {/* Section header */}
         <div className="flex flex-col items-center text-center mb-14">
           <div className="inline-flex items-center gap-2 mb-4">
-            <Car size={15} className="text-gold" aria-hidden="true" />
+            <Car size={14} className="text-gold" aria-hidden="true" />
             <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
               Our Services
             </span>
           </div>
-          <h2 className="text-balance font-heading text-[36px] lg:text-[48px] font-bold text-charcoal leading-[1.1] tracking-[-0.01em] max-w-xl">
+          <h2 className="text-balance font-heading text-[34px] lg:text-[46px] font-bold text-charcoal leading-[1.1] tracking-[-0.01em] max-w-lg">
             Comprehensive Finance Solutions
           </h2>
+          <p className="font-body text-[16px] text-sage mt-4 max-w-md leading-[1.65]">
+            Everything you need to get moving — under one roof, with one team.
+          </p>
         </div>
 
-        {/* Cards grid */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+        {/* Cards grid — dimensional layering style */}
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-7">
           {services.map((service) => {
             const Icon = service.icon;
             return (
               <article
                 key={service.title}
-                className="group flex flex-col rounded-2xl overflow-hidden shadow-[0_2px_16px_rgba(27,77,46,0.07)] hover:shadow-[0_12px_40px_rgba(27,77,46,0.14)] transition-shadow duration-300 bg-white"
+                className={`group flex flex-col hover:-translate-y-2 transition-transform duration-300 ${
+                  service.featured ? "ring-2 ring-gold/30 ring-offset-2 ring-offset-frost rounded-[20px]" : ""
+                }`}
               >
                 {/* Photo */}
-                <div className="relative h-[240px] lg:h-[260px] overflow-hidden">
+                <div className="relative h-[270px] rounded-2xl overflow-hidden">
                   <Image
                     src={service.image}
                     alt={service.imageAlt}
                     fill
                     loading="lazy"
-                    className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 33vw, 400px"
+                    className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 33vw, 420px"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest-green/25 via-transparent to-transparent" aria-hidden="true" />
+                  {/* Gradient for legibility */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" aria-hidden="true" />
+
+                  {/* Badge */}
+                  {service.badge && (
+                    <div className="absolute top-4 left-4 bg-gold text-midnight font-body text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
+                      {service.badge}
+                    </div>
+                  )}
+
+                  {/* Service title on photo */}
+                  <div className="absolute bottom-0 left-0 right-0 px-5 pb-3">
+                    <h3 className="font-heading text-[22px] font-bold text-white drop-shadow-sm">
+                      {service.title}
+                    </h3>
+                  </div>
                 </div>
 
-                {/* Content */}
-                <div className="flex flex-col flex-1 p-6">
-                  <h3 className="font-heading text-[22px] font-bold text-charcoal mb-4">
-                    {service.title}
-                  </h3>
-
-                  <div className="flex items-start gap-4 mb-5">
-                    <div className="w-11 h-11 rounded-xl bg-forest-green/8 flex items-center justify-center shrink-0" aria-hidden="true">
-                      <Icon size={20} className="text-forest-green" aria-hidden="true" />
+                {/* Content panel — overlaps photo with negative margin */}
+                <div className="relative -mt-0 mx-3 bg-white rounded-b-2xl rounded-t-xl px-5 pt-5 pb-6 shadow-[0_8px_28px_rgba(27,77,46,0.09)] group-hover:shadow-[0_16px_48px_rgba(27,77,46,0.14)] transition-shadow duration-300 flex flex-col flex-1 -translate-y-4">
+                  <div className="flex items-start gap-3.5 mb-5">
+                    <div
+                      className="w-10 h-10 rounded-xl bg-forest-green/8 flex items-center justify-center shrink-0"
+                      aria-hidden="true"
+                    >
+                      <Icon size={19} className="text-forest-green" aria-hidden="true" />
                     </div>
-                    <p className="font-body text-[14px] text-sage leading-[1.65]">
+                    <p className="font-body text-[14px] text-sage leading-[1.65] pt-1">
                       {service.description}
                     </p>
                   </div>
 
-                  <div className="border-t border-mist mb-5 mt-auto" aria-hidden="true" />
+                  <div className="border-t border-mist mb-4 mt-auto" aria-hidden="true" />
 
                   <Link
                     href={service.href}
@@ -117,6 +143,18 @@ export default function ServicesSection() {
               </article>
             );
           })}
+        </div>
+
+        {/* Bottom CTA row */}
+        <div className="flex items-center justify-center mt-12 gap-3">
+          <span className="font-body text-[14px] text-sage">Need help choosing the right product?</span>
+          <Link
+            href="/finance"
+            className="font-body text-[14px] font-semibold text-forest-green hover:text-emerald-green transition-colors duration-150 inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 rounded-sm"
+          >
+            Talk to our team
+            <ArrowRight size={13} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
