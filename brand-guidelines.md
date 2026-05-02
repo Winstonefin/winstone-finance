@@ -49,7 +49,14 @@ Winstone Finance serves a broad New Zealand audience — from first-time borrowe
 | Text – Light | Warm White | `#F0F4F1` | All text on dark backgrounds |
 | Border | Mist | `#E0E8E2` | Dividers, card borders, input outlines |
 
-**Why these colors:** Deep forest green is the most powerful underused color in NZ finance — while every competitor defaults to blue or orange, Winstone's green-and-gold palette aligns directly with the brand's phoenix logo and signals wealth, growth, and permanence. Green reduces anxiety (critical for finance decisions) while gold elevates the brand into aspirational territory. The near-black background for hero sections creates a premium, high-end feel — the same visual language used by luxury automotive brands — reinforcing that Winstone clients aren't just borrowing money, they're building their future.
+**Why these colors:** Deep forest green is the most powerful underused color in NZ finance — while every competitor defaults to blue or orange, Winstone's green-and-gold palette aligns directly with the brand's phoenix logo and signals wealth, growth, and permanence. Green reduces anxiety (critical for finance decisions) while gold elevates the brand into aspirational territory.
+
+**Usage in the implemented UI:**
+
+- **Midnight Grove + Deep Grove** are reserved for the footer, stats bar, and floating dark trust badges overlaid on photos — not the hero or main content sections
+- **Frost Green** (`#F6F8F5`) is the primary section background, used as a gradient (`from-frost via-frost to-white`) in the hero and as solid surface in alternating sections
+- **Forest Green** (`#1B4D2E`) appears as the logo tile background, primary buttons, feature icons, active nav state, and the key-word colour in headlines
+- **Prestige Gold** (`#C9A227`) is used as the primary hero CTA (gold button), nav active underline strip, eyebrow dash accents, floating card bottom bars, and the headline gradient underline — used sparingly for maximum impact
 
 ---
 
@@ -69,20 +76,23 @@ Winstone Finance serves a broad New Zealand audience — from first-time borrowe
 
 The existing phoenix/eagle mark in forest green with gold veining on black is a strong foundation. Three directions for any logo evolution or sub-brand applications:
 
-1. **The Phoenix Rising** — The current mark leaning into upward motion. The bird ascending from left to right symbolises forward momentum and transformation — "bridging" the customer from their current situation to a brighter future. Works exceptionally well large in hero sections on dark backgrounds with gold outlines gleaming.
+1. **The Phoenix Rising** — The current mark leaning into upward motion. The bird ascending from left to right symbolises forward momentum and transformation — "bridging" the customer from their current situation to a brighter future.
 
-2. **The Verdant Shield** — An alternative application where the phoenix is enclosed within a subtle shield or crest shape, adding an extra layer of security and institutional credibility. Ideal for formal documents, compliance materials, and partnership communications where gravitas outweighs dynamism.
+2. **The Verdant Shield** — An alternative where the phoenix is enclosed within a subtle shield/crest shape. Adds institutional credibility. Ideal for formal documents, compliance materials, and partnership communications.
 
-3. **The Wordmark** — A typeset-only variant using Playfair Display for "Winstone" with a lightweight Inter for "Finance" beneath, in forest green on white. Carries the brand's premium positioning into contexts where the phoenix mark isn't practical (small print, email signatures, legal documents).
+3. **The Wordmark** — Playfair Display "Winstone" with Inter "Finance" beneath, in Forest Green on white. For contexts where the mark isn't practical (small print, email signatures, legal documents).
+
+**Implemented navbar logo (code):** Forest Green `rounded-lg` tile containing a geometric SVG mark (diamond outline in gold, cross in Warm White), paired with the Playfair "Winstone" + Inter "Finance" wordmark to the right. This is the current in-code representation until the real brand asset is available.
 
 ---
 
 ## Inspiration References
 
 | Source | URL | What to take from it |
-|--------|-----|----------------------|
-| Auto Loans & Car Financing (Aminul Islam) | https://dribbble.com/shots/25076423-Auto-Loans-Car-Financing-Website-Design-LIVE | Loan calculator UI, loan status dashboard layout, real-time application tracking |
-| Loan & Finance Web Design (Ahmad Saleem) | https://dribbble.com/shots/27158031-Loan-Finance-Web-Design-UX-UI-Design | Dark hero with bold typography, trust-building layout structure, clean section separation |
-| Finance Personal Loan Landing Page (Feli) | https://dribbble.com/shots/22592929-Finance-Personal-Loan-Landing-Page-Template | "Moss" green palette validation, page architecture (28-page template), React/Tailwind implementation pattern |
-| Landified SME Loan (Plainthing Studio) | https://dribbble.com/shots/20763719-Landified-SME-Loan-Landing-Page | Light content sections, simple navigation, approachable CTA hierarchy |
-| Enigma Finance (Content reference) | https://enigmaautomotive.co.nz/ | Page structure: Hero → About → Why Us → Services → 3-Step Process → Testimonials → Contact. Copy tone and service descriptions. |
+| --- | --- | --- |
+| AutoFin Credit (direct UI reference) | — | Split hero layout, social proof row, floating stat cards, service card photo style |
+| Auto Loans & Car Financing (Aminul Islam) | [dribbble.com/shots/25076423](https://dribbble.com/shots/25076423-Auto-Loans-Car-Financing-Website-Design-LIVE) | Loan calculator UI, loan status dashboard layout, real-time application tracking |
+| Loan & Finance Web Design (Ahmad Saleem) | [dribbble.com/shots/27158031](https://dribbble.com/shots/27158031-Loan-Finance-Web-Design-UX-UI-Design) | Trust-building layout structure, clean section separation |
+| Finance Personal Loan Landing Page (Feli) | [dribbble.com/shots/22592929](https://dribbble.com/shots/22592929-Finance-Personal-Loan-Landing-Page-Template) | Green palette validation, page architecture, React/Tailwind pattern |
+| Landified SME Loan (Plainthing Studio) | [dribbble.com/shots/20763719](https://dribbble.com/shots/20763719-Landified-SME-Loan-Landing-Page) | Light content sections, minimal nav, approachable CTA hierarchy |
+| Enigma Finance (content reference) | [enigmaautomotive.co.nz](https://enigmaautomotive.co.nz/) | Page structure, copy tone, 3-step process, testimonial carousel pattern |
