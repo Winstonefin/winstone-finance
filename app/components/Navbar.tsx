@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, User } from "lucide-react";
@@ -45,23 +46,16 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 rounded-sm group"
+            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 rounded-sm"
           >
-            {/* Mark */}
-            <div className="w-8 h-8 rounded-lg bg-forest-green flex items-center justify-center shadow-sm group-hover:bg-emerald-green transition-colors duration-200">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 2L13 5V11L8 14L3 11V5L8 2Z" stroke="#C9A227" strokeWidth="1.5" strokeLinejoin="round" />
-                <path d="M8 5L8 9M6 7L10 7" stroke="#F0F4F1" strokeWidth="1.2" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="font-heading text-[18px] font-bold text-forest-green tracking-wide">
-                Winstone
-              </span>
-              <span className="font-body text-[9px] font-semibold text-gold tracking-[0.12em] uppercase -mt-0.5">
-                Finance
-              </span>
-            </div>
+            <Image
+              src="/winston-logo.png"
+              alt="Winstone Finance"
+              width={600}
+              height={171}
+              className="h-12 w-auto object-contain"
+              priority
+            />
           </Link>
 
           {/* Desktop nav */}
@@ -130,19 +124,17 @@ export default function Navbar() {
         <div className="flex items-center justify-between px-6 h-[68px] border-b border-mist">
           <Link
             href="/"
-            className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 rounded-sm"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 rounded-sm"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="w-7 h-7 rounded-md bg-forest-green flex items-center justify-center">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 2L13 5V11L8 14L3 11V5L8 2Z" stroke="#C9A227" strokeWidth="1.5" strokeLinejoin="round" />
-                <path d="M8 5L8 9M6 7L10 7" stroke="#F0F4F1" strokeWidth="1.2" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="font-heading text-[18px] font-bold text-forest-green tracking-wide">Winstone</span>
-              <span className="font-body text-[9px] font-semibold text-gold tracking-[0.12em] uppercase -mt-0.5">Finance</span>
-            </div>
+            <Image
+              src="/winston-logo.png"
+              alt="Winstone Finance"
+              width={600}
+              height={171}
+              className="h-11 w-auto object-contain"
+              priority
+            />
           </Link>
           <button
             className="text-charcoal p-2 -mr-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 rounded-md"
