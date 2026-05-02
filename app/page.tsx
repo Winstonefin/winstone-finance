@@ -4,6 +4,7 @@ import AboutSection from "./components/AboutSection";
 import ServicesSection from "./components/ServicesSection";
 import WhyChooseSection from "./components/WhyChooseSection";
 import HowItWorksSection from "./components/HowItWorksSection";
+import TestimonialsSection from "./components/TestimonialsSection";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <ServicesSection />
       <WhyChooseSection />
       <HowItWorksSection />
+      <TestimonialsSection />
     </main>
   );
 }
