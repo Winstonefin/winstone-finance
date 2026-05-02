@@ -14,7 +14,9 @@
       "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"finance fintech premium trust\" --domain color -n 3)",
       "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"landing page conversion hero section visual\" --domain landing -n 3)",
       "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"card hover elevation depth premium glassmorphism\" --domain style -n 3)",
-      "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"feature grid icons layout about section\" --domain product -n 3)"
+      "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"feature grid icons layout about section\" --domain product -n 3)",
+      "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"why choose us trust differentiator finance benefit cards\" --domain landing -n 4)",
+      "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"bento grid feature card trust authority stats\" --domain style -n 3)"
     ]
   }
 }
