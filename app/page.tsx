@@ -5,17 +5,21 @@ import ServicesSection from "./components/ServicesSection";
 import WhyChooseSection from "./components/WhyChooseSection";
 import HowItWorksSection from "./components/HowItWorksSection";
 import TestimonialsSection from "./components/TestimonialsSection";
+import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <main className="flex-1">
-      <Navbar />
-      <Hero />
-      <AboutSection />
-      <ServicesSection />
-      <WhyChooseSection />
-      <HowItWorksSection />
-      <TestimonialsSection />
-    </main>
+    <>
+      <main className="flex-1">
+        <Navbar />
+        <Hero />
+        <AboutSection />
+        <ServicesSection />
+        <WhyChooseSection />
+        <HowItWorksSection />
+        <TestimonialsSection />
+      </main>
+      <Footer />
+    </>
   );
 }
