@@ -4,7 +4,12 @@
       "Bash(npm install *)",
       "Bash(npm run *)",
       "Read(//tmp/**)",
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"vehicle finance personal loans insurance NZ premium aspirational trustworthy\" --design-system -p \"Winstone Finance\" -f markdown)",
+      "Bash(gh api *)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"finance landing page hero social proof trust\" --domain landing -n 5)",
+      "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"finance accessibility hover focus animation\" --domain ux -n 6)"
     ]
   }
 }
