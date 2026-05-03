@@ -2,7 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, BadgeCheck, ShieldCheck, Star, ArrowRight, Users, Eye, Banknote } from "lucide-react";
+import {
+  Clock,
+  BadgeCheck,
+  ShieldCheck,
+  Star,
+  ArrowRight,
+  Users,
+  Eye,
+  Banknote,
+} from "lucide-react";
 import { motion } from "framer-motion";
 
 const ease = [0.25, 0.46, 0.45, 0.94] as const;
@@ -31,8 +40,7 @@ const viewport = { once: true, amount: 0.25 } as const;
 export default function WhyChooseSection() {
   return (
     <section id="why-choose-us" className="bg-white py-20 lg:py-28">
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-
+      <div className="max-w-[1280px] mx-auto px-2 lg:px-8">
         {/* Section header */}
         <motion.div
           className="flex flex-col items-center text-center mb-10"
@@ -42,11 +50,17 @@ export default function WhyChooseSection() {
           transition={{ duration: 0.6, ease }}
         >
           <div className="inline-flex items-center gap-2 mb-4">
-            <span className="w-6 h-[2px] rounded-full bg-gold" aria-hidden="true" />
+            <span
+              className="w-6 h-[2px] rounded-full bg-gold"
+              aria-hidden="true"
+            />
             <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
               Why Choose Us
             </span>
-            <span className="w-6 h-[2px] rounded-full bg-gold" aria-hidden="true" />
+            <span
+              className="w-6 h-[2px] rounded-full bg-gold"
+              aria-hidden="true"
+            />
           </div>
           <h2 className="text-balance font-heading text-[34px] lg:text-[46px] font-bold text-charcoal leading-[1.1] tracking-[-0.01em] max-w-xl">
             The Finance Partner{" "}
@@ -55,7 +69,10 @@ export default function WhyChooseSection() {
               <span
                 aria-hidden="true"
                 className="absolute -bottom-1.5 left-0 right-0 h-[3px] rounded-full"
-                style={{ background: "linear-gradient(90deg, #C9A227 0%, #e8bc3a 100%)" }}
+                style={{
+                  background:
+                    "linear-gradient(90deg, #C9A227 0%, #e8bc3a 100%)",
+                }}
               />
             </span>
           </h2>
@@ -67,13 +84,22 @@ export default function WhyChooseSection() {
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.12 } },
+          }}
         >
-
           {/* A — Hero card: slide in from left */}
           <motion.div
             className="md:col-span-2 relative rounded-2xl overflow-hidden flex flex-col min-h-[280px] cursor-default"
-            variants={{ hidden: { opacity: 0, x: -56 }, visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease } } }}
+            variants={{
+              hidden: { opacity: 0, x: -56 },
+              visible: {
+                opacity: 1,
+                x: 0,
+                transition: { duration: 0.7, ease },
+              },
+            }}
             whileHover="hovered"
             transition={spring}
           >
@@ -101,18 +127,32 @@ export default function WhyChooseSection() {
             />
 
             <div className="relative z-10 p-8 lg:p-10 flex flex-col justify-between flex-1">
-              <div aria-hidden="true" className="absolute -right-16 -top-16 w-[280px] h-[280px] rounded-full border border-warm-white/10 pointer-events-none" />
-              <div aria-hidden="true" className="absolute -right-8 -top-8 w-[180px] h-[180px] rounded-full border border-warm-white/8 pointer-events-none" />
+              <div
+                aria-hidden="true"
+                className="absolute -right-16 -top-16 w-[280px] h-[280px] rounded-full border border-warm-white/10 pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -right-8 -top-8 w-[180px] h-[180px] rounded-full border border-warm-white/8 pointer-events-none"
+              />
               <motion.div
                 aria-hidden="true"
                 className="absolute top-8 right-8 w-3 h-3 rounded-full bg-gold/60"
-                variants={{ hovered: { scale: 1.8, backgroundColor: "rgba(201,162,39,0.9)" } }}
+                variants={{
+                  hovered: {
+                    scale: 1.8,
+                    backgroundColor: "rgba(201,162,39,0.9)",
+                  },
+                }}
                 transition={{ duration: 0.3 }}
               />
 
               <div>
                 <div className="inline-flex items-center gap-2 mb-5">
-                  <span className="w-4 h-[2px] rounded-full bg-gold/60" aria-hidden="true" />
+                  <span
+                    className="w-4 h-[2px] rounded-full bg-gold/60"
+                    aria-hidden="true"
+                  />
                   <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
                     Built for New Zealanders
                   </span>
@@ -121,7 +161,9 @@ export default function WhyChooseSection() {
                   Finance that feels human, not corporate.
                 </h3>
                 <p className="font-body text-[15px] text-warm-white/65 leading-[1.65] max-w-sm">
-                  We cut through the jargon, move fast, and keep it honest — because getting finance should feel like a win, not a headache.
+                  We cut through the jargon, move fast, and keep it honest —
+                  because getting finance should feel like a win, not a
+                  headache.
                 </p>
               </div>
 
@@ -130,7 +172,11 @@ export default function WhyChooseSection() {
                 className="mt-8 self-start inline-flex items-center gap-2 font-body text-[14px] font-semibold bg-gold text-midnight px-5 py-3 rounded-md hover:brightness-110 transition-[filter] duration-200 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest-green"
               >
                 Apply Now
-                <ArrowRight size={14} aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform duration-200" />
+                <ArrowRight
+                  size={14}
+                  aria-hidden="true"
+                  className="group-hover:translate-x-0.5 transition-transform duration-200"
+                />
               </Link>
             </div>
           </motion.div>
@@ -138,7 +184,15 @@ export default function WhyChooseSection() {
           {/* B — Social proof: slide in from right + scale */}
           <motion.div
             className="relative rounded-2xl bg-frost border border-mist p-6 flex flex-col min-h-[280px] cursor-default"
-            variants={{ hidden: { opacity: 0, x: 48, scale: 0.94 }, visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.65, ease } } }}
+            variants={{
+              hidden: { opacity: 0, x: 48, scale: 0.94 },
+              visible: {
+                opacity: 1,
+                x: 0,
+                scale: 1,
+                transition: { duration: 0.65, ease },
+              },
+            }}
             whileHover="hovered"
             transition={spring}
           >
@@ -149,7 +203,11 @@ export default function WhyChooseSection() {
                 variants={{ hovered: { scale: 1.15, rotate: 10 } }}
                 transition={spring}
               >
-                <Users size={16} className="text-forest-green" aria-hidden="true" />
+                <Users
+                  size={16}
+                  className="text-forest-green"
+                  aria-hidden="true"
+                />
               </motion.div>
               <span className="font-body text-[11px] font-semibold text-sage uppercase tracking-wider">
                 Happy Customers
@@ -167,22 +225,37 @@ export default function WhyChooseSection() {
               <div className="font-body text-[14px] text-sage mb-4">
                 Kiwis financed and driving
               </div>
-              <div className="flex items-center gap-1" role="img" aria-label="Rated 4.9 out of 5 stars">
+              <div
+                className="flex items-center gap-1"
+                role="img"
+                aria-label="Rated 4.9 out of 5 stars"
+              >
                 {[...Array(5)].map((_, i) => (
                   <motion.span
                     key={i}
                     variants={{ hovered: { y: -3, scale: 1.2 } }}
                     transition={{ ...spring, delay: i * 0.05 }}
                   >
-                    <Star size={14} className="fill-gold text-gold" aria-hidden="true" />
+                    <Star
+                      size={14}
+                      className="fill-gold text-gold"
+                      aria-hidden="true"
+                    />
                   </motion.span>
                 ))}
-                <span className="font-body text-[13px] font-semibold text-charcoal ml-1.5">4.9/5</span>
-                <span className="font-body text-[13px] text-sage ml-1">rating</span>
+                <span className="font-body text-[13px] font-semibold text-charcoal ml-1.5">
+                  4.9/5
+                </span>
+                <span className="font-body text-[13px] text-sage ml-1">
+                  rating
+                </span>
               </div>
             </div>
 
-            <div className="mt-5 h-[3px] w-10 rounded-full bg-gradient-to-r from-gold to-gold/30" aria-hidden="true" />
+            <div
+              className="mt-5 h-[3px] w-10 rounded-full bg-gradient-to-r from-gold to-gold/30"
+              aria-hidden="true"
+            />
           </motion.div>
         </motion.div>
 
@@ -192,23 +265,42 @@ export default function WhyChooseSection() {
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.12 } },
+          }}
         >
-
           {/* C — 24hr: scale up from centre */}
           <motion.div
             className="rounded-2xl bg-white border border-mist p-6 hover:shadow-[0_8px_28px_rgba(27,77,46,0.08)] hover:border-forest-green/20 transition-shadow transition-colors duration-200 cursor-default"
-            variants={{ hidden: { opacity: 0, scale: 0.82, y: 16 }, visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.55, ease } } }}
+            variants={{
+              hidden: { opacity: 0, scale: 0.82, y: 16 },
+              visible: {
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                transition: { duration: 0.55, ease },
+              },
+            }}
             whileHover="hovered"
             transition={spring}
           >
             <motion.div
               className="w-10 h-10 rounded-xl bg-forest-green/8 flex items-center justify-center mb-4"
               aria-hidden="true"
-              variants={{ hovered: { rotate: 180, backgroundColor: "rgba(27,77,46,0.15)" } }}
+              variants={{
+                hovered: {
+                  rotate: 180,
+                  backgroundColor: "rgba(27,77,46,0.15)",
+                },
+              }}
               transition={{ duration: 0.4, ease }}
             >
-              <Clock size={20} className="text-forest-green" aria-hidden="true" />
+              <Clock
+                size={20}
+                className="text-forest-green"
+                aria-hidden="true"
+              />
             </motion.div>
             <motion.div
               className="font-heading text-[42px] font-bold text-forest-green leading-none mb-1"
@@ -217,7 +309,9 @@ export default function WhyChooseSection() {
             >
               24<span className="text-[28px]">hrs</span>
             </motion.div>
-            <div className="font-body text-[13px] font-semibold text-charcoal mb-1">Average Approval Time</div>
+            <div className="font-body text-[13px] font-semibold text-charcoal mb-1">
+              Average Approval Time
+            </div>
             <div className="font-body text-[13px] text-sage leading-[1.55]">
               Most decisions made within one business day — no long waits.
             </div>
@@ -226,7 +320,15 @@ export default function WhyChooseSection() {
           {/* D — 0% Deposit: rotate + rise */}
           <motion.div
             className="rounded-2xl bg-white border border-mist p-6 hover:shadow-[0_8px_28px_rgba(27,77,46,0.08)] hover:border-forest-green/20 transition-shadow transition-colors duration-200 cursor-default"
-            variants={{ hidden: { opacity: 0, rotate: -4, y: 28 }, visible: { opacity: 1, rotate: 0, y: 0, transition: { duration: 0.6, ease } } }}
+            variants={{
+              hidden: { opacity: 0, rotate: -4, y: 28 },
+              visible: {
+                opacity: 1,
+                rotate: 0,
+                y: 0,
+                transition: { duration: 0.6, ease },
+              },
+            }}
             whileHover="hovered"
             transition={spring}
           >
@@ -245,16 +347,27 @@ export default function WhyChooseSection() {
             >
               0<span className="text-gold text-[28px]">%</span>
             </motion.div>
-            <div className="font-body text-[13px] font-semibold text-charcoal mb-1">Deposit Options</div>
+            <div className="font-body text-[13px] font-semibold text-charcoal mb-1">
+              Deposit Options
+            </div>
             <div className="font-body text-[13px] text-sage leading-[1.55]">
-              Drive away sooner — zero deposit finance available on most vehicles.
+              Drive away sooner — zero deposit finance available on most
+              vehicles.
             </div>
           </motion.div>
 
           {/* E — Satisfaction: slide from right + rotate */}
           <motion.div
             className="rounded-2xl overflow-hidden relative cursor-default"
-            variants={{ hidden: { opacity: 0, x: 48, rotate: 3 }, visible: { opacity: 1, x: 0, rotate: 0, transition: { duration: 0.6, ease } } }}
+            variants={{
+              hidden: { opacity: 0, x: 48, rotate: 3 },
+              visible: {
+                opacity: 1,
+                x: 0,
+                rotate: 0,
+                transition: { duration: 0.6, ease },
+              },
+            }}
             whileHover="hovered"
             transition={spring}
           >
@@ -272,17 +385,27 @@ export default function WhyChooseSection() {
                 sizes="(max-width: 640px) 100vw, 33vw"
               />
             </motion.div>
-            <div aria-hidden="true" className="absolute inset-0 bg-deep-grove/85 z-[1]" />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-deep-grove/85 z-[1]"
+            />
 
             <div className="relative z-10 p-6">
-              <div aria-hidden="true" className="absolute -right-8 -bottom-8 w-32 h-32 rounded-full border border-warm-white/5 pointer-events-none" />
+              <div
+                aria-hidden="true"
+                className="absolute -right-8 -bottom-8 w-32 h-32 rounded-full border border-warm-white/5 pointer-events-none"
+              />
               <motion.div
                 className="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center mb-4"
                 aria-hidden="true"
                 variants={{ hovered: { scale: 1.25, rotate: -10 } }}
                 transition={{ type: "spring", stiffness: 350, damping: 14 }}
               >
-                <ShieldCheck size={20} className="text-gold" aria-hidden="true" />
+                <ShieldCheck
+                  size={20}
+                  className="text-gold"
+                  aria-hidden="true"
+                />
               </motion.div>
               <motion.div
                 className="font-heading text-[42px] font-bold text-gold leading-none mb-1"
@@ -291,7 +414,9 @@ export default function WhyChooseSection() {
               >
                 98<span className="text-[28px]">%</span>
               </motion.div>
-              <div className="font-body text-[13px] font-semibold text-warm-white mb-1">Satisfaction Rate</div>
+              <div className="font-body text-[13px] font-semibold text-warm-white mb-1">
+                Satisfaction Rate
+              </div>
               <div className="font-body text-[13px] text-warm-white/50 leading-[1.55]">
                 Based on post-settlement customer surveys.
               </div>
@@ -305,14 +430,39 @@ export default function WhyChooseSection() {
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.12 } },
+          }}
         >
           {bottomCards.map((card, i) => {
             const Icon = card.icon;
             const cardVariants = [
-              { hidden: { opacity: 0, x: -32 },        visible: { opacity: 1, x: 0,        transition: { duration: 0.5, ease } } },
-              { hidden: { opacity: 0, y: 32, scale: 0.9 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease } } },
-              { hidden: { opacity: 0, x: 32 },         visible: { opacity: 1, x: 0,        transition: { duration: 0.5, ease } } },
+              {
+                hidden: { opacity: 0, x: -32 },
+                visible: {
+                  opacity: 1,
+                  x: 0,
+                  transition: { duration: 0.5, ease },
+                },
+              },
+              {
+                hidden: { opacity: 0, y: 32, scale: 0.9 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  transition: { duration: 0.5, ease },
+                },
+              },
+              {
+                hidden: { opacity: 0, x: 32 },
+                visible: {
+                  opacity: 1,
+                  x: 0,
+                  transition: { duration: 0.5, ease },
+                },
+              },
             ];
             return (
               <motion.div
@@ -325,12 +475,25 @@ export default function WhyChooseSection() {
                 <motion.div
                   className="w-9 h-9 rounded-lg bg-white border border-mist shadow-sm flex items-center justify-center shrink-0"
                   aria-hidden="true"
-                  variants={{ hovered: { scale: 1.18, rotate: 8, borderColor: "rgba(27,77,46,0.3)" } }}
+                  variants={{
+                    hovered: {
+                      scale: 1.18,
+                      rotate: 8,
+                      borderColor: "rgba(27,77,46,0.3)",
+                    },
+                  }}
                   transition={spring}
                 >
-                  <Icon size={17} className="text-forest-green" aria-hidden="true" />
+                  <Icon
+                    size={17}
+                    className="text-forest-green"
+                    aria-hidden="true"
+                  />
                 </motion.div>
-                <motion.div variants={{ hovered: { x: 3 } }} transition={spring}>
+                <motion.div
+                  variants={{ hovered: { x: 3 } }}
+                  transition={spring}
+                >
                   <div className="font-body text-[14px] font-semibold text-charcoal mb-1">
                     {card.title}
                   </div>
@@ -342,7 +505,6 @@ export default function WhyChooseSection() {
             );
           })}
         </motion.div>
-
       </div>
     </section>
   );

@@ -53,7 +53,7 @@ const steps = [
   },
 ];
 
-function StepCard({ step, i }: { step: typeof steps[number]; i: number }) {
+function StepCard({ step, i }: { step: (typeof steps)[number]; i: number }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
   const photoLeft = i % 2 === 0;
@@ -72,7 +72,9 @@ function StepCard({ step, i }: { step: typeof steps[number]; i: number }) {
         aria-hidden="true"
         className="hidden lg:flex absolute z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gold items-center justify-center ring-[3px] ring-white shadow-[0_4px_20px_rgba(201,162,39,0.45)]"
       >
-        <span className="font-body text-[12px] font-bold text-midnight tracking-wider">{step.number}</span>
+        <span className="font-body text-[12px] font-bold text-midnight tracking-wider">
+          {step.number}
+        </span>
       </div>
 
       {/* Photo panel */}
@@ -82,9 +84,22 @@ function StepCard({ step, i }: { step: typeof steps[number]; i: number }) {
         animate={inView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 0.7, delay: 0.1, ease }}
       >
-        <Image src={step.image} alt={step.imageAlt} fill loading="lazy" className="object-cover" sizes="(max-width: 1024px) 100vw, 640px" />
-        <div aria-hidden="true" className={`absolute inset-0 ${photoLeft ? "bg-gradient-to-r from-transparent via-transparent to-black/15" : "bg-gradient-to-l from-transparent via-transparent to-black/15"}`} />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-forest-green/20 via-transparent to-transparent" />
+        <Image
+          src={step.image}
+          alt={step.imageAlt}
+          fill
+          loading="lazy"
+          className="object-cover"
+          sizes="(max-width: 1024px) 100vw, 640px"
+        />
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 ${photoLeft ? "bg-gradient-to-r from-transparent via-transparent to-black/15" : "bg-gradient-to-l from-transparent via-transparent to-black/15"}`}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-forest-green/20 via-transparent to-transparent"
+        />
       </motion.div>
 
       {/* Content panel */}
@@ -94,19 +109,44 @@ function StepCard({ step, i }: { step: typeof steps[number]; i: number }) {
         animate={inView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 0.7, delay: 0.15, ease }}
       >
-        <span aria-hidden="true" className="absolute -top-3 right-4 lg:right-8 font-heading text-[130px] lg:text-[160px] font-bold text-forest-green/[0.045] leading-none select-none pointer-events-none">{step.number}</span>
-        <div aria-hidden="true" className={`hidden lg:block absolute top-8 bottom-8 w-px ${photoLeft ? "left-0" : "right-0"}`} style={{ background: "linear-gradient(180deg, transparent 0%, rgba(201,162,39,0.45) 25%, rgba(201,162,39,0.45) 75%, transparent 100%)" }} />
+        <span
+          aria-hidden="true"
+          className="absolute -top-3 right-4 lg:right-8 font-heading text-[130px] lg:text-[160px] font-bold text-forest-green/[0.045] leading-none select-none pointer-events-none"
+        >
+          {step.number}
+        </span>
+        <div
+          aria-hidden="true"
+          className={`hidden lg:block absolute top-8 bottom-8 w-px ${photoLeft ? "left-0" : "right-0"}`}
+          style={{
+            background:
+              "linear-gradient(180deg, transparent 0%, rgba(201,162,39,0.45) 25%, rgba(201,162,39,0.45) 75%, transparent 100%)",
+          }}
+        />
 
         <div className="relative z-10 flex items-center gap-2 mb-5">
-          <span className="w-5 h-[2px] rounded-full bg-gold/60" aria-hidden="true" />
-          <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">Step {step.number}</span>
+          <span
+            className="w-5 h-[2px] rounded-full bg-gold/60"
+            aria-hidden="true"
+          />
+          <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
+            Step {step.number}
+          </span>
         </div>
-        <h3 className="relative z-10 font-heading text-[28px] lg:text-[36px] font-bold text-charcoal leading-[1.1] mb-4">{step.title}</h3>
-        <p className="relative z-10 font-body text-[15px] text-sage leading-[1.7] mb-7 max-w-[400px]">{step.body}</p>
+        <h3 className="relative z-10 font-heading text-[28px] lg:text-[36px] font-bold text-charcoal leading-[1.1] mb-4">
+          {step.title}
+        </h3>
+        <p className="relative z-10 font-body text-[15px] text-sage leading-[1.7] mb-7 max-w-[400px]">
+          {step.body}
+        </p>
         <ul className="relative z-10 flex flex-col gap-2.5">
           {step.bullets.map((bullet) => (
             <li key={bullet} className="flex items-center gap-2.5">
-              <CheckCircle2 size={15} className="text-gold shrink-0" aria-hidden="true" />
+              <CheckCircle2
+                size={15}
+                className="text-gold shrink-0"
+                aria-hidden="true"
+              />
               <span className="font-body text-[13px] text-sage">{bullet}</span>
             </li>
           ))}
@@ -122,8 +162,7 @@ export default function HowItWorksSection() {
 
   return (
     <section id="how-it-works" className="bg-white py-20 lg:py-28">
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-
+      <div className="max-w-[1280px] mx-auto px-2 lg:px-8">
         {/* Header */}
         <motion.div
           ref={headerRef}
@@ -133,11 +172,17 @@ export default function HowItWorksSection() {
           transition={{ duration: 0.65, ease }}
         >
           <div className="inline-flex items-center gap-2 mb-4">
-            <span className="w-6 h-[2px] rounded-full bg-gold" aria-hidden="true" />
+            <span
+              className="w-6 h-[2px] rounded-full bg-gold"
+              aria-hidden="true"
+            />
             <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
               3-Step Process
             </span>
-            <span className="w-6 h-[2px] rounded-full bg-gold" aria-hidden="true" />
+            <span
+              className="w-6 h-[2px] rounded-full bg-gold"
+              aria-hidden="true"
+            />
           </div>
           <h2 className="text-balance font-heading text-[34px] lg:text-[46px] font-bold text-charcoal leading-[1.1] tracking-[-0.01em] max-w-xl mb-4">
             From Application to Keys —{" "}
@@ -146,18 +191,24 @@ export default function HowItWorksSection() {
               <span
                 aria-hidden="true"
                 className="absolute -bottom-1.5 left-0 right-0 h-[3px] rounded-full"
-                style={{ background: "linear-gradient(90deg, #C9A227 0%, #e8bc3a 100%)" }}
+                style={{
+                  background:
+                    "linear-gradient(90deg, #C9A227 0%, #e8bc3a 100%)",
+                }}
               />
             </span>
           </h2>
           <p className="font-body text-[16px] text-sage leading-[1.65] max-w-md">
-            A simple three-step journey designed around you — fast, transparent, and fully NZ-based.
+            A simple three-step journey designed around you — fast, transparent,
+            and fully NZ-based.
           </p>
         </motion.div>
 
         {/* Editorial cards stack */}
         <div className="flex flex-col gap-4 lg:gap-5">
-          {steps.map((step, i) => <StepCard key={step.number} step={step} i={i} />)}
+          {steps.map((step, i) => (
+            <StepCard key={step.number} step={step} i={i} />
+          ))}
         </div>
 
         {/* CTA */}
@@ -177,7 +228,6 @@ export default function HowItWorksSection() {
             *Terms &amp; Conditions and Lending Criteria apply
           </p>
         </div>
-
       </div>
     </section>
   );

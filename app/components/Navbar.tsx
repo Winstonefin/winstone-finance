@@ -41,8 +41,7 @@ export default function Navbar() {
             : "border-b border-mist"
         }`}
       >
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 h-[68px] flex items-center gap-8">
-
+        <div className="max-w-[1280px] mx-auto px-2 lg:px-8 h-[68px] flex items-center gap-8">
           {/* Logo */}
           <Link
             href="/"
@@ -59,9 +58,13 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 flex-1 justify-center">
+          <nav
+            aria-label="Main navigation"
+            className="hidden lg:flex items-center gap-1 flex-1 justify-center"
+          >
             {navLinks.map((link) => {
-              const isActive = pathname === link.href && !link.href.startsWith("#");
+              const isActive =
+                pathname === link.href && !link.href.startsWith("#");
               return (
                 <Link
                   key={link.href}
@@ -74,7 +77,10 @@ export default function Navbar() {
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute -bottom-[17px] left-2 right-2 h-[2px] bg-gold rounded-t-full" aria-hidden="true" />
+                    <span
+                      className="absolute -bottom-[17px] left-2 right-2 h-[2px] bg-gold rounded-t-full"
+                      aria-hidden="true"
+                    />
                   )}
                 </Link>
               );
@@ -118,7 +124,9 @@ export default function Navbar() {
         aria-label="Navigation menu"
         aria-hidden={!mobileOpen}
         className={`fixed inset-0 z-50 bg-white flex flex-col overscroll-contain transition-opacity duration-200 ${
-          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          mobileOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         }`}
       >
         <div className="flex items-center justify-between px-6 h-[68px] border-b border-mist">
@@ -145,7 +153,10 @@ export default function Navbar() {
           </button>
         </div>
 
-        <nav aria-label="Mobile navigation" className="flex flex-col flex-1 px-6 pt-8 gap-1">
+        <nav
+          aria-label="Mobile navigation"
+          className="flex flex-col flex-1 px-6 pt-8 gap-1"
+        >
           {navLinks.map((link) => (
             <Link
               key={link.href}

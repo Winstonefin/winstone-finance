@@ -50,7 +50,10 @@ const viewport = { once: true, amount: 0.2 } as const;
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="relative bg-frost py-20 lg:py-28 overflow-hidden">
+    <section
+      id="services"
+      className="relative bg-frost py-20 lg:py-28 overflow-hidden"
+    >
       {/* Subtle geometric background */}
       <div
         className="absolute inset-0 opacity-[0.03]"
@@ -61,8 +64,7 @@ export default function ServicesSection() {
         }}
       />
 
-      <div className="relative max-w-[1280px] mx-auto px-6 lg:px-8">
-
+      <div className="relative max-w-[1280px] mx-auto px-2 lg:px-8">
         {/* Section header */}
         <motion.div
           className="flex flex-col items-center text-center mb-14"
@@ -91,18 +93,30 @@ export default function ServicesSection() {
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14 } } }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.14 } },
+          }}
         >
           {services.map((service) => {
             const Icon = service.icon;
             return (
               <motion.article
                 key={service.title}
-                variants={{ hidden: { opacity: 0, y: 36 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}
+                variants={{
+                  hidden: { opacity: 0, y: 36 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.6, ease },
+                  },
+                }}
                 whileHover={{ y: -8 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className={`group flex flex-col ${
-                  service.featured ? "ring-2 ring-gold/30 ring-offset-2 ring-offset-frost rounded-[20px]" : ""
+                  service.featured
+                    ? "ring-2 ring-gold/30 ring-offset-2 ring-offset-frost rounded-[20px]"
+                    : ""
                 }`}
               >
                 {/* Photo */}
@@ -116,7 +130,10 @@ export default function ServicesSection() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 33vw, 420px"
                   />
                   {/* Gradient for legibility */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" aria-hidden="true" />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent"
+                    aria-hidden="true"
+                  />
 
                   {/* Badge */}
                   {service.badge && (
@@ -140,14 +157,21 @@ export default function ServicesSection() {
                       className="w-10 h-10 rounded-xl bg-forest-green/8 flex items-center justify-center shrink-0"
                       aria-hidden="true"
                     >
-                      <Icon size={19} className="text-forest-green" aria-hidden="true" />
+                      <Icon
+                        size={19}
+                        className="text-forest-green"
+                        aria-hidden="true"
+                      />
                     </div>
                     <p className="font-body text-[14px] text-sage leading-[1.65] pt-1">
                       {service.description}
                     </p>
                   </div>
 
-                  <div className="border-t border-mist mb-4 mt-auto" aria-hidden="true" />
+                  <div
+                    className="border-t border-mist mb-4 mt-auto"
+                    aria-hidden="true"
+                  />
 
                   <Link
                     href={service.href}
@@ -175,7 +199,9 @@ export default function ServicesSection() {
           viewport={viewport}
           transition={{ duration: 0.6, ease }}
         >
-          <span className="font-body text-[14px] text-sage">Need help choosing the right product?</span>
+          <span className="font-body text-[14px] text-sage">
+            Need help choosing the right product?
+          </span>
           <Link
             href="/finance"
             className="font-body text-[14px] font-semibold text-forest-green hover:text-emerald-green transition-colors duration-150 inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 rounded-sm"

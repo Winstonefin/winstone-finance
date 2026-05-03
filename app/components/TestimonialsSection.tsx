@@ -96,26 +96,48 @@ export default function TestimonialsSection() {
   const dotCount = maxIndex + 1;
 
   return (
-    <section id="testimonials" className="relative bg-forest-green py-20 lg:py-28 overflow-hidden">
-
+    <section
+      id="testimonials"
+      className="relative bg-forest-green py-20 lg:py-28 overflow-hidden"
+    >
       {/* Decorative rings — top right */}
-      <div aria-hidden="true" className="absolute -right-24 -top-24 w-[480px] h-[480px] rounded-full border border-warm-white/[0.06] pointer-events-none" />
-      <div aria-hidden="true" className="absolute -right-12 -top-12 w-[320px] h-[320px] rounded-full border border-warm-white/[0.05] pointer-events-none" />
-      <div aria-hidden="true" className="absolute right-4 top-4 w-[180px] h-[180px] rounded-full border border-warm-white/[0.04] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute -right-24 -top-24 w-[480px] h-[480px] rounded-full border border-warm-white/[0.06] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -right-12 -top-12 w-[320px] h-[320px] rounded-full border border-warm-white/[0.05] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute right-4 top-4 w-[180px] h-[180px] rounded-full border border-warm-white/[0.04] pointer-events-none"
+      />
       {/* Decorative rings — bottom left */}
-      <div aria-hidden="true" className="absolute -left-20 -bottom-20 w-[360px] h-[360px] rounded-full border border-warm-white/[0.05] pointer-events-none" />
-      <div aria-hidden="true" className="absolute -left-8 -bottom-8 w-[220px] h-[220px] rounded-full border border-warm-white/[0.04] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute -left-20 -bottom-20 w-[360px] h-[360px] rounded-full border border-warm-white/[0.05] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -left-8 -bottom-8 w-[220px] h-[220px] rounded-full border border-warm-white/[0.04] pointer-events-none"
+      />
 
-      <div className="relative max-w-[1280px] mx-auto px-6 lg:px-8">
-
+      <div className="relative max-w-[1280px] mx-auto px-2 lg:px-8">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12">
           <div className="inline-flex items-center gap-2 mb-4">
-            <span className="w-6 h-[2px] rounded-full bg-gold/60" aria-hidden="true" />
+            <span
+              className="w-6 h-[2px] rounded-full bg-gold/60"
+              aria-hidden="true"
+            />
             <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
               Customer Reviews
             </span>
-            <span className="w-6 h-[2px] rounded-full bg-gold/60" aria-hidden="true" />
+            <span
+              className="w-6 h-[2px] rounded-full bg-gold/60"
+              aria-hidden="true"
+            />
           </div>
           <h2 className="text-balance font-heading text-[34px] lg:text-[46px] font-bold text-warm-white leading-[1.1] tracking-[-0.01em] max-w-xl mb-4">
             Real Stories from{" "}
@@ -124,7 +146,10 @@ export default function TestimonialsSection() {
               <span
                 aria-hidden="true"
                 className="absolute -bottom-1.5 left-0 right-0 h-[3px] rounded-full"
-                style={{ background: "linear-gradient(90deg, #C9A227 0%, #e8bc3a 100%)" }}
+                style={{
+                  background:
+                    "linear-gradient(90deg, #C9A227 0%, #e8bc3a 100%)",
+                }}
               />
             </span>
           </h2>
@@ -156,7 +181,6 @@ export default function TestimonialsSection() {
                 aria-hidden={i < current || i >= current + visibleCount}
               >
                 <div className="rounded-2xl bg-warm-white/[0.07] border border-warm-white/[0.10] p-6 flex flex-col h-full min-h-[260px] hover:bg-warm-white/[0.10] transition-colors duration-200">
-
                   {/* Stars */}
                   <div
                     className="flex gap-0.5 mb-4"
@@ -164,7 +188,12 @@ export default function TestimonialsSection() {
                     aria-label={`Rated ${t.rating} out of 5 stars`}
                   >
                     {[...Array(t.rating)].map((_, si) => (
-                      <Star key={si} size={13} className="fill-gold text-gold" aria-hidden="true" />
+                      <Star
+                        key={si}
+                        size={13}
+                        className="fill-gold text-gold"
+                        aria-hidden="true"
+                      />
                     ))}
                   </div>
 
@@ -174,7 +203,10 @@ export default function TestimonialsSection() {
                   </blockquote>
 
                   {/* Divider */}
-                  <div className="h-px bg-warm-white/[0.10] mb-4" aria-hidden="true" />
+                  <div
+                    className="h-px bg-warm-white/[0.10] mb-4"
+                    aria-hidden="true"
+                  />
 
                   {/* Avatar + name */}
                   <div className="flex items-center gap-3">
@@ -205,7 +237,6 @@ export default function TestimonialsSection() {
 
         {/* Controls */}
         <div className="flex items-center justify-center gap-5 mt-7">
-
           <button
             onClick={prev}
             aria-label="Previous testimonial"
@@ -214,7 +245,11 @@ export default function TestimonialsSection() {
             <ChevronLeft size={18} aria-hidden="true" />
           </button>
 
-          <div className="flex items-center gap-2" role="tablist" aria-label="Testimonial navigation">
+          <div
+            className="flex items-center gap-2"
+            role="tablist"
+            aria-label="Testimonial navigation"
+          >
             {Array.from({ length: dotCount }).map((_, i) => (
               <button
                 key={i}
@@ -241,9 +276,9 @@ export default function TestimonialsSection() {
         </div>
 
         <p className="text-center font-body text-[12px] text-warm-white/30 mt-8">
-          Reviews collected from Google and direct post-settlement customer surveys.
+          Reviews collected from Google and direct post-settlement customer
+          surveys.
         </p>
-
       </div>
     </section>
   );
