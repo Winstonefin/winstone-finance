@@ -1,6 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+
+const ease = [0.25, 0.46, 0.45, 0.94] as const;
 
 const steps = [
   {
@@ -47,13 +53,85 @@ const steps = [
   },
 ];
 
+function StepCard({ step, i }: { step: typeof steps[number]; i: number }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.2 });
+  const photoLeft = i % 2 === 0;
+
+  return (
+    <motion.article
+      ref={ref}
+      key={step.number}
+      className={`relative rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 min-h-[400px] lg:min-h-[440px] shadow-[0_4px_32px_rgba(27,77,46,0.07)] ${step.bg}`}
+      initial={{ opacity: 0, y: 48 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.7, ease }}
+    >
+      {/* Junction badge */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:flex absolute z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gold items-center justify-center ring-[3px] ring-white shadow-[0_4px_20px_rgba(201,162,39,0.45)]"
+      >
+        <span className="font-body text-[12px] font-bold text-midnight tracking-wider">{step.number}</span>
+      </div>
+
+      {/* Photo panel */}
+      <motion.div
+        className={`relative h-[260px] lg:h-auto ${photoLeft ? "lg:order-1" : "lg:order-2"}`}
+        initial={{ opacity: 0, x: photoLeft ? -32 : 32 }}
+        animate={inView ? { opacity: 1, x: 0 } : {}}
+        transition={{ duration: 0.7, delay: 0.1, ease }}
+      >
+        <Image src={step.image} alt={step.imageAlt} fill loading="lazy" className="object-cover" sizes="(max-width: 1024px) 100vw, 640px" />
+        <div aria-hidden="true" className={`absolute inset-0 ${photoLeft ? "bg-gradient-to-r from-transparent via-transparent to-black/15" : "bg-gradient-to-l from-transparent via-transparent to-black/15"}`} />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-forest-green/20 via-transparent to-transparent" />
+      </motion.div>
+
+      {/* Content panel */}
+      <motion.div
+        className={`relative p-8 lg:p-12 xl:p-14 flex flex-col justify-center ${photoLeft ? "lg:order-2" : "lg:order-1"}`}
+        initial={{ opacity: 0, x: photoLeft ? 32 : -32 }}
+        animate={inView ? { opacity: 1, x: 0 } : {}}
+        transition={{ duration: 0.7, delay: 0.15, ease }}
+      >
+        <span aria-hidden="true" className="absolute -top-3 right-4 lg:right-8 font-heading text-[130px] lg:text-[160px] font-bold text-forest-green/[0.045] leading-none select-none pointer-events-none">{step.number}</span>
+        <div aria-hidden="true" className={`hidden lg:block absolute top-8 bottom-8 w-px ${photoLeft ? "left-0" : "right-0"}`} style={{ background: "linear-gradient(180deg, transparent 0%, rgba(201,162,39,0.45) 25%, rgba(201,162,39,0.45) 75%, transparent 100%)" }} />
+
+        <div className="relative z-10 flex items-center gap-2 mb-5">
+          <span className="w-5 h-[2px] rounded-full bg-gold/60" aria-hidden="true" />
+          <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">Step {step.number}</span>
+        </div>
+        <h3 className="relative z-10 font-heading text-[28px] lg:text-[36px] font-bold text-charcoal leading-[1.1] mb-4">{step.title}</h3>
+        <p className="relative z-10 font-body text-[15px] text-sage leading-[1.7] mb-7 max-w-[400px]">{step.body}</p>
+        <ul className="relative z-10 flex flex-col gap-2.5">
+          {step.bullets.map((bullet) => (
+            <li key={bullet} className="flex items-center gap-2.5">
+              <CheckCircle2 size={15} className="text-gold shrink-0" aria-hidden="true" />
+              <span className="font-body text-[13px] text-sage">{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+    </motion.article>
+  );
+}
+
 export default function HowItWorksSection() {
+  const headerRef = useRef(null);
+  const headerInView = useInView(headerRef, { once: true, amount: 0.3 });
+
   return (
     <section id="how-it-works" className="bg-white py-20 lg:py-28">
       <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
 
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-12 lg:mb-16">
+        <motion.div
+          ref={headerRef}
+          className="flex flex-col items-center text-center mb-12 lg:mb-16"
+          initial={{ opacity: 0, y: 28 }}
+          animate={headerInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.65, ease }}
+        >
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-6 h-[2px] rounded-full bg-gold" aria-hidden="true" />
             <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
@@ -75,112 +153,11 @@ export default function HowItWorksSection() {
           <p className="font-body text-[16px] text-sage leading-[1.65] max-w-md">
             A simple three-step journey designed around you — fast, transparent, and fully NZ-based.
           </p>
-        </div>
+        </motion.div>
 
         {/* Editorial cards stack */}
         <div className="flex flex-col gap-4 lg:gap-5">
-          {steps.map((step, i) => {
-            const photoLeft = i % 2 === 0;
-            return (
-              <article
-                key={step.number}
-                className={`relative rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 min-h-[400px] lg:min-h-[440px] shadow-[0_4px_32px_rgba(27,77,46,0.07)] ${step.bg}`}
-              >
-                {/* Junction badge — sits at the column midpoint on desktop */}
-                <div
-                  aria-hidden="true"
-                  className="hidden lg:flex absolute z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gold items-center justify-center ring-[3px] ring-white shadow-[0_4px_20px_rgba(201,162,39,0.45)]"
-                >
-                  <span className="font-body text-[12px] font-bold text-midnight tracking-wider">
-                    {step.number}
-                  </span>
-                </div>
-
-                {/* Photo panel */}
-                <div className={`relative h-[260px] lg:h-auto ${photoLeft ? "lg:order-1" : "lg:order-2"}`}>
-                  <Image
-                    src={step.image}
-                    alt={step.imageAlt}
-                    fill
-                    loading="lazy"
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 640px"
-                  />
-                  {/* Edge fade toward content side */}
-                  <div
-                    aria-hidden="true"
-                    className={`absolute inset-0 ${
-                      photoLeft
-                        ? "bg-gradient-to-r from-transparent via-transparent to-black/15"
-                        : "bg-gradient-to-l from-transparent via-transparent to-black/15"
-                    }`}
-                  />
-                  {/* Base green tint */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-forest-green/20 via-transparent to-transparent"
-                  />
-                </div>
-
-                {/* Content panel */}
-                <div
-                  className={`relative p-8 lg:p-12 xl:p-14 flex flex-col justify-center ${
-                    photoLeft ? "lg:order-2" : "lg:order-1"
-                  }`}
-                >
-                  {/* Watermark step number */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute -top-3 right-4 lg:right-8 font-heading text-[130px] lg:text-[160px] font-bold text-forest-green/[0.045] leading-none select-none pointer-events-none"
-                  >
-                    {step.number}
-                  </span>
-
-                  {/* Gold vertical divider at the junction edge */}
-                  <div
-                    aria-hidden="true"
-                    className={`hidden lg:block absolute top-8 bottom-8 w-px ${photoLeft ? "left-0" : "right-0"}`}
-                    style={{
-                      background:
-                        "linear-gradient(180deg, transparent 0%, rgba(201,162,39,0.45) 25%, rgba(201,162,39,0.45) 75%, transparent 100%)",
-                    }}
-                  />
-
-                  {/* Eyebrow */}
-                  <div className="relative z-10 flex items-center gap-2 mb-5">
-                    <span className="w-5 h-[2px] rounded-full bg-gold/60" aria-hidden="true" />
-                    <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
-                      Step {step.number}
-                    </span>
-                  </div>
-
-                  {/* Heading */}
-                  <h3 className="relative z-10 font-heading text-[28px] lg:text-[36px] font-bold text-charcoal leading-[1.1] mb-4">
-                    {step.title}
-                  </h3>
-
-                  {/* Body */}
-                  <p className="relative z-10 font-body text-[15px] text-sage leading-[1.7] mb-7 max-w-[400px]">
-                    {step.body}
-                  </p>
-
-                  {/* Bullet checklist */}
-                  <ul className="relative z-10 flex flex-col gap-2.5">
-                    {step.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-center gap-2.5">
-                        <CheckCircle2
-                          size={15}
-                          className="text-gold shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span className="font-body text-[13px] text-sage">{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            );
-          })}
+          {steps.map((step, i) => <StepCard key={step.number} step={step} i={i} />)}
         </div>
 
         {/* CTA */}

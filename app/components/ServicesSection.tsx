@@ -1,6 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Car, Wallet, ShieldCheck, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+
+const ease = [0.25, 0.46, 0.45, 0.94] as const;
 
 const services = [
   {
@@ -41,6 +46,8 @@ const services = [
   },
 ];
 
+const viewport = { once: true, amount: 0.2 } as const;
+
 export default function ServicesSection() {
   return (
     <section id="services" className="relative bg-frost py-20 lg:py-28 overflow-hidden">
@@ -57,7 +64,13 @@ export default function ServicesSection() {
       <div className="relative max-w-[1280px] mx-auto px-6 lg:px-8">
 
         {/* Section header */}
-        <div className="flex flex-col items-center text-center mb-14">
+        <motion.div
+          className="flex flex-col items-center text-center mb-14"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={viewport}
+          transition={{ duration: 0.65, ease }}
+        >
           <div className="inline-flex items-center gap-2 mb-4">
             <Car size={14} className="text-gold" aria-hidden="true" />
             <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
@@ -70,16 +83,25 @@ export default function ServicesSection() {
           <p className="font-body text-[16px] text-sage mt-4 max-w-md leading-[1.65]">
             Everything you need to get moving — under one roof, with one team.
           </p>
-        </div>
+        </motion.div>
 
         {/* Cards grid — dimensional layering style */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-7">
+        <motion.div
+          className="grid md:grid-cols-3 gap-6 lg:gap-7"
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14 } } }}
+        >
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <article
+              <motion.article
                 key={service.title}
-                className={`group flex flex-col hover:-translate-y-2 transition-transform duration-300 ${
+                variants={{ hidden: { opacity: 0, y: 36 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}
+                whileHover={{ y: -8 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className={`group flex flex-col ${
                   service.featured ? "ring-2 ring-gold/30 ring-offset-2 ring-offset-frost rounded-[20px]" : ""
                 }`}
               >
@@ -140,13 +162,19 @@ export default function ServicesSection() {
                     />
                   </Link>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
-        </div>
+        </motion.div>
 
         {/* Bottom CTA row */}
-        <div className="flex items-center justify-center mt-12 gap-3">
+        <motion.div
+          className="flex items-center justify-center mt-12 gap-3"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={viewport}
+          transition={{ duration: 0.6, ease }}
+        >
           <span className="font-body text-[14px] text-sage">Need help choosing the right product?</span>
           <Link
             href="/finance"
@@ -155,7 +183,7 @@ export default function ServicesSection() {
             Talk to our team
             <ArrowRight size={13} aria-hidden="true" />
           </Link>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
