@@ -13,11 +13,10 @@ const services = [
     description:
       "Get behind the wheel today with 0 deposit options tailored to fit your budget perfectly.",
     icon: Car,
-    href: "/car-finance",
+
     featured: true,
     badge: "Most Popular",
-    image:
-      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=700&h=520&fit=crop&crop=center&auto=format&q=80",
+    image: "/images/service-car-finance.jpg",
     imageAlt: "Happy family with new car keys at a dealership",
   },
   {
@@ -25,11 +24,10 @@ const services = [
     description:
       "Quick approvals and flexible repayment terms for whatever life throws your way.",
     icon: Wallet,
-    href: "/personal-loans",
+
     featured: false,
     badge: null,
-    image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&h=520&fit=crop&crop=center&auto=format&q=80",
+    image: "/images/service-personal-loans.jpg",
     imageAlt: "Person reviewing loan options on a laptop",
   },
   {
@@ -37,11 +35,10 @@ const services = [
     description:
       "Comprehensive coverage at competitive rates so you drive away with complete peace of mind.",
     icon: ShieldCheck,
-    href: "/insurance",
+
     featured: false,
     badge: null,
-    image:
-      "https://images.unsplash.com/photo-1560472355-536de3962603?w=700&h=520&fit=crop&crop=center&auto=format&q=80",
+    image: "/images/service-insurance.jpg",
     imageAlt: "Couple reviewing insurance documents with an advisor",
   },
 ];
@@ -65,7 +62,7 @@ export default function ServicesSection() {
       />
 
       <div className="relative max-w-[1280px] mx-auto px-2 lg:px-8">
-        {/* Section header */}
+        {/* Section header — centered */}
         <motion.div
           className="flex flex-col items-center text-center mb-14"
           initial={{ opacity: 0, y: 28 }}
@@ -73,14 +70,32 @@ export default function ServicesSection() {
           viewport={viewport}
           transition={{ duration: 0.65, ease }}
         >
-          <div className="inline-flex items-center gap-2 mb-4">
-            <Car size={14} className="text-gold" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 mb-5">
+            <span
+              className="w-6 h-[2px] rounded-full bg-gold"
+              aria-hidden="true"
+            />
             <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
-              Our Services
+              What We Offer
             </span>
+            <span
+              className="w-6 h-[2px] rounded-full bg-gold"
+              aria-hidden="true"
+            />
           </div>
           <h2 className="text-balance font-heading text-[34px] lg:text-[46px] font-bold text-charcoal leading-[1.1] tracking-[-0.01em] max-w-lg">
-            Comprehensive Finance Solutions
+            Finance Solutions{" "}
+            <span className="relative inline-block text-forest-green">
+              Built for Kiwis
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1.5 left-0 right-0 h-[3px] rounded-full"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #C9A227 0%, #e8bc3a 100%)",
+                }}
+              />
+            </span>
           </h2>
           <p className="font-body text-[16px] text-sage mt-4 max-w-md leading-[1.65]">
             Everything you need to get moving — under one roof, with one team.
@@ -141,75 +156,53 @@ export default function ServicesSection() {
                       {service.badge}
                     </div>
                   )}
-
-                  {/* Service title on photo */}
-                  <div className="absolute bottom-0 left-0 right-0 px-5 pb-3">
-                    <h3 className="font-heading text-[22px] font-bold text-white drop-shadow-sm">
-                      {service.title}
-                    </h3>
-                  </div>
                 </div>
 
                 {/* Content panel — overlaps photo with negative margin */}
-                <div className="relative -mt-0 mx-3 bg-white rounded-b-2xl rounded-t-xl px-5 pt-5 pb-6 shadow-[0_8px_28px_rgba(27,77,46,0.09)] group-hover:shadow-[0_16px_48px_rgba(27,77,46,0.14)] transition-shadow duration-300 flex flex-col flex-1 -translate-y-4">
-                  <div className="flex items-start gap-3.5 mb-5">
+                <div className="relative mx-3 bg-white rounded-b-2xl rounded-t-xl px-5 pt-5 pb-6 shadow-[0_8px_28px_rgba(27,77,46,0.09)] group-hover:shadow-[0_16px_48px_rgba(27,77,46,0.14)] transition-shadow duration-300 flex flex-col flex-1 -translate-y-4">
+                  {/* Title + icon row */}
+                  <div className="flex items-center gap-3 mb-3">
                     <div
-                      className="w-10 h-10 rounded-xl bg-forest-green/8 flex items-center justify-center shrink-0"
+                      className="w-9 h-9 rounded-lg bg-forest-green/8 flex items-center justify-center shrink-0"
                       aria-hidden="true"
                     >
                       <Icon
-                        size={19}
+                        size={17}
                         className="text-forest-green"
                         aria-hidden="true"
                       />
                     </div>
-                    <p className="font-body text-[14px] text-sage leading-[1.65] pt-1">
-                      {service.description}
-                    </p>
+                    <h3 className="font-heading text-[20px] font-bold text-charcoal leading-tight">
+                      {service.title}
+                    </h3>
                   </div>
 
-                  <div
-                    className="border-t border-mist mb-4 mt-auto"
-                    aria-hidden="true"
-                  />
-
-                  <Link
-                    href={service.href}
-                    className="inline-flex items-center gap-1.5 font-body text-[14px] font-semibold text-forest-green hover:text-emerald-green transition-colors duration-150 group/link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 rounded-sm"
-                    aria-label={`Learn more about ${service.title}`}
-                  >
-                    Learn More
-                    <ArrowRight
-                      size={14}
-                      aria-hidden="true"
-                      className="group-hover/link:translate-x-0.5 transition-transform duration-150"
-                    />
-                  </Link>
+                  <p className="font-body text-[14px] text-sage leading-[1.65]">
+                    {service.description}
+                  </p>
                 </div>
               </motion.article>
             );
           })}
         </motion.div>
 
-        {/* Bottom CTA row */}
-        <motion.div
-          className="flex items-center justify-center mt-12 gap-3"
+        {/* Bottom — secondary help text */}
+        <motion.p
+          className="text-center font-body text-[14px] text-sage mt-10"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={viewport}
           transition={{ duration: 0.6, ease }}
         >
-          <span className="font-body text-[14px] text-sage">
-            Need help choosing the right product?
-          </span>
+          Not sure which product fits you best?{" "}
           <Link
             href="/finance"
-            className="font-body text-[14px] font-semibold text-forest-green hover:text-emerald-green transition-colors duration-150 inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 rounded-sm"
+            className="font-semibold text-forest-green hover:text-emerald-green transition-colors duration-150 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 rounded-sm"
           >
             Talk to our team
-            <ArrowRight size={13} aria-hidden="true" />
-          </Link>
-        </motion.div>
+          </Link>{" "}
+          — we&apos;ll point you in the right direction.
+        </motion.p>
       </div>
     </section>
   );

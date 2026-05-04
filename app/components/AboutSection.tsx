@@ -65,9 +65,9 @@ export default function AboutSection() {
               aria-hidden="true"
             />
 
-            <div className="relative w-full max-w-[460px] aspect-[3/3.8] rounded-2xl overflow-hidden shadow-[0_20px_56px_rgba(27,77,46,0.14)] z-10">
+            <div className="relative w-full max-w-[560px] aspect-[3/3.8] rounded-2xl overflow-hidden shadow-[0_20px_56px_rgba(27,77,46,0.14)] z-10">
               <Image
-                src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&h=1000&fit=crop&crop=center&auto=format&q=80"
+                src="/images/about-image.avif"
                 alt="New Zealander driving their financed vehicle on an open road"
                 fill
                 className="object-cover"
