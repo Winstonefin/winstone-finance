@@ -109,7 +109,7 @@ export default function WhyChooseSection() {
               transition={{ duration: 0.5, ease }}
             >
               <Image
-                src="https://images.unsplash.com/photo-1469285994282-454ceb49e63c?w=1000&h=560&fit=crop&crop=center&auto=format&q=80"
+                src="/images/why-choose-us-car.avif"
                 alt=""
                 fill
                 className="object-cover"
@@ -377,7 +377,7 @@ export default function WhyChooseSection() {
               transition={{ duration: 0.5, ease }}
             >
               <Image
-                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=420&fit=crop&crop=faces,center&auto=format&q=80"
+                src="/images/why-choose-us-people.avif"
                 alt=""
                 fill
                 className="object-cover"
