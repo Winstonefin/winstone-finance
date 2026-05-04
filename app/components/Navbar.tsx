@@ -4,25 +4,60 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, User } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Loan Calculator", href: "#calculator" },
-  { label: "Get Approved", href: "/finance" },
-  { label: "Services", href: "#services" },
-  { label: "Reviews", href: "#reviews" },
+  { label: "Home", anchor: null, sectionId: "home" },
+  { label: "About", anchor: "about", sectionId: "about" },
+  { label: "Services", anchor: "services", sectionId: "services" },
+  { label: "Why Us", anchor: "why-choose-us", sectionId: "why-choose-us" },
+  { label: "How It Works", anchor: "how-it-works", sectionId: "how-it-works" },
+  { label: "Testimonials", anchor: "testimonials", sectionId: "testimonials" },
+];
+
+const SECTION_IDS = [
+  "about",
+  "services",
+  "why-choose-us",
+  "how-it-works",
+  "testimonials",
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      if (window.scrollY < 120) setActiveSection("home");
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      // Trigger when the section occupies the middle band of the viewport
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -63,12 +98,16 @@ export default function Navbar() {
             className="hidden lg:flex items-center gap-1 flex-1 justify-center"
           >
             {navLinks.map((link) => {
-              const isActive =
-                pathname === link.href && !link.href.startsWith("#");
+              const isActive = isHome && activeSection === link.sectionId;
+              const href = link.anchor
+                ? isHome
+                  ? `#${link.anchor}`
+                  : `/#${link.anchor}`
+                : "/";
               return (
                 <Link
-                  key={link.href}
-                  href={link.href}
+                  key={link.sectionId}
+                  href={href}
                   className={`relative font-body text-[14px] font-medium transition-colors duration-150 px-3 py-1.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-1 ${
                     isActive
                       ? "text-forest-green bg-frost"
@@ -89,12 +128,6 @@ export default function Navbar() {
 
           {/* Right side */}
           <div className="hidden lg:flex items-center gap-3 shrink-0 ml-auto">
-            <button
-              className="w-9 h-9 rounded-full border border-mist flex items-center justify-center text-sage hover:text-forest-green hover:border-forest-green transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2"
-              aria-label="Account"
-            >
-              <User size={16} aria-hidden="true" />
-            </button>
             <Link
               href="/finance"
               className="font-body text-[14px] font-semibold tracking-[0.01em] bg-forest-green text-warm-white px-5 py-2.5 rounded-md hover:bg-emerald-green transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2"
@@ -157,16 +190,28 @@ export default function Navbar() {
           aria-label="Mobile navigation"
           className="flex flex-col flex-1 px-6 pt-8 gap-1"
         >
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="font-body text-[18px] font-medium text-charcoal/80 hover:text-forest-green py-3.5 border-b border-mist transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2"
-              onClick={() => setMobileOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = isHome && activeSection === link.sectionId;
+            const href = link.anchor
+              ? isHome
+                ? `#${link.anchor}`
+                : `/#${link.anchor}`
+              : "/";
+            return (
+              <Link
+                key={link.sectionId}
+                href={href}
+                className={`font-body text-[18px] font-medium py-3.5 border-b border-mist transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 ${
+                  isActive
+                    ? "text-forest-green"
+                    : "text-charcoal/80 hover:text-forest-green"
+                }`}
+                onClick={() => setMobileOpen(false)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <Link
             href="/finance"
             className="mt-8 text-center font-body text-[15px] font-semibold bg-forest-green text-warm-white px-6 py-4 rounded-md hover:bg-emerald-green transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2"

@@ -10,6 +10,7 @@ import {
   Clock,
   BadgeCheck,
   ChevronDown,
+  Phone,
 } from "lucide-react";
 
 const avatars = [
@@ -122,12 +123,13 @@ export default function Hero() {
                 Apply Now
                 <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform duration-200" />
               </Link>
-              <Link
-                href="#calculator"
-                className="inline-flex items-center justify-center font-body text-[15px] font-semibold text-forest-green border-[1.5px] border-forest-green/40 bg-white px-7 py-[14px] rounded-md hover:border-forest-green hover:bg-forest-green/5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2"
+              <a
+                href="tel:0800946786"
+                className="inline-flex items-center justify-center gap-2.5 font-body text-[15px] font-semibold text-forest-green border-[1.5px] border-forest-green/40 bg-white px-7 py-[14px] rounded-md hover:border-forest-green hover:bg-forest-green/5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2"
               >
-                Loan Calculator
-              </Link>
+                <Phone size={15} aria-hidden="true" />
+                0800 946 786
+              </a>
             </motion.div>
 
             {/* Social proof */}

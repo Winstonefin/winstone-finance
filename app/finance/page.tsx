@@ -361,6 +361,60 @@ export default function FinancePage() {
           </motion.a>
         </section>
 
+        {/* Who Can Apply */}
+        <section className="bg-white py-10 border-y border-mist">
+          <div className="max-w-[1280px] mx-auto px-2 lg:px-8">
+            <motion.p
+              className="text-center font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase mb-5"
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewport}
+              transition={{ duration: 0.5, ease }}
+            >
+              We welcome applications from
+            </motion.p>
+            <motion.div
+              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewport}
+              variants={{
+                hidden: {},
+                visible: { transition: { staggerChildren: 0.1 } },
+              }}
+            >
+              {eligibility.map(({ icon: Icon, title, desc }) => (
+                <motion.div
+                  key={title}
+                  variants={{
+                    hidden: { opacity: 0, y: 24 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.5, ease },
+                    },
+                  }}
+                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                  className="flex flex-col items-center text-center p-4 rounded-xl border border-mist bg-frost hover:border-forest-green/25 hover:bg-forest-green/[0.025] transition-colors duration-200"
+                >
+                  <div
+                    className="w-10 h-10 rounded-xl bg-forest-green/8 flex items-center justify-center mb-3"
+                    aria-hidden="true"
+                  >
+                    <Icon size={18} className="text-forest-green" />
+                  </div>
+                  <div className="font-body text-[13px] font-semibold text-charcoal mb-1">
+                    {title}
+                  </div>
+                  <div className="font-body text-[11px] text-sage leading-snug">
+                    {desc}
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
         {/* ══════════════════════════════════════════
             APPLICATION FORM — full-width centered
         ══════════════════════════════════════════ */}
@@ -489,175 +543,6 @@ export default function FinancePage() {
                   </span>
                 </a>
               </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ══════════════════════════════════════════
-            SUPPORTING CONTENT — for undecided users
-        ══════════════════════════════════════════ */}
-
-        {/* Who Can Apply */}
-        <section className="bg-white py-10 border-y border-mist">
-          <div className="max-w-[1280px] mx-auto px-2 lg:px-8">
-            <motion.p
-              className="text-center font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase mb-5"
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
-              transition={{ duration: 0.5, ease }}
-            >
-              We welcome applications from
-            </motion.p>
-            <motion.div
-              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
-              variants={{
-                hidden: {},
-                visible: { transition: { staggerChildren: 0.1 } },
-              }}
-            >
-              {eligibility.map(({ icon: Icon, title, desc }) => (
-                <motion.div
-                  key={title}
-                  variants={{
-                    hidden: { opacity: 0, y: 24 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      transition: { duration: 0.5, ease },
-                    },
-                  }}
-                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                  className="flex flex-col items-center text-center p-4 rounded-xl border border-mist bg-frost hover:border-forest-green/25 hover:bg-forest-green/[0.025] transition-colors duration-200"
-                >
-                  <div
-                    className="w-10 h-10 rounded-xl bg-forest-green/8 flex items-center justify-center mb-3"
-                    aria-hidden="true"
-                  >
-                    <Icon size={18} className="text-forest-green" />
-                  </div>
-                  <div className="font-body text-[13px] font-semibold text-charcoal mb-1">
-                    {title}
-                  </div>
-                  <div className="font-body text-[11px] text-sage leading-snug">
-                    {desc}
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* What We Finance */}
-        <section className="bg-frost py-14 lg:py-24 overflow-hidden">
-          <div className="max-w-[1280px] mx-auto px-2 lg:px-8">
-            <motion.div
-              className="mb-10 lg:mb-14"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
-              transition={{ duration: 0.6, ease }}
-            >
-              <div className="inline-flex items-center gap-2 mb-4">
-                <span
-                  className="w-6 h-[2px] rounded-full bg-gold"
-                  aria-hidden="true"
-                />
-                <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
-                  What We Finance
-                </span>
-              </div>
-              <h2 className="text-balance font-heading text-[30px] lg:text-[42px] font-bold text-charcoal leading-[1.1] tracking-[-0.01em] max-w-lg">
-                Finance Tailored{" "}
-                <span className="text-forest-green">to Your Life</span>
-              </h2>
-            </motion.div>
-
-            <motion.div
-              className="flex gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory pb-4 lg:grid lg:grid-cols-3 lg:overflow-visible lg:snap-none lg:pb-0"
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
-              variants={{
-                hidden: {},
-                visible: { transition: { staggerChildren: 0.14 } },
-              }}
-            >
-              {financeTypes.map((ft) => {
-                const Icon = ft.icon;
-                return (
-                  <motion.article
-                    key={ft.title}
-                    variants={{
-                      hidden: { opacity: 0, y: 40 },
-                      visible: {
-                        opacity: 1,
-                        y: 0,
-                        transition: { duration: 0.6, ease },
-                      },
-                    }}
-                    whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                    className="shrink-0 w-[78vw] max-w-[300px] snap-center lg:w-auto lg:max-w-none group flex flex-col rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(27,77,46,0.10)]"
-                  >
-                    <div className="relative h-[360px] lg:h-[420px] overflow-hidden">
-                      <Image
-                        src={ft.image}
-                        alt={ft.imageAlt}
-                        fill
-                        loading="lazy"
-                        className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
-                        sizes="(max-width: 1024px) 80vw, 420px"
-                      />
-                      <div
-                        className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
-                        aria-hidden="true"
-                      />
-                      {ft.badge && (
-                        <div className="absolute top-4 left-4 bg-gold text-midnight font-body text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
-                          {ft.badge}
-                        </div>
-                      )}
-                      <div className="absolute bottom-0 left-0 right-0 p-5">
-                        <div className="flex items-center gap-2 mb-2">
-                          <div
-                            className="w-7 h-7 rounded-lg bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0"
-                            aria-hidden="true"
-                          >
-                            <Icon
-                              size={14}
-                              className="text-white"
-                              aria-hidden="true"
-                            />
-                          </div>
-                          <span className="font-body text-[10px] font-semibold text-gold uppercase tracking-wider">
-                            {ft.tagline}
-                          </span>
-                        </div>
-                        <h3 className="font-heading text-[24px] font-bold text-white mb-1.5 drop-shadow-sm">
-                          {ft.title}
-                        </h3>
-                        <p className="font-body text-[13px] text-white/75 leading-snug mb-4">
-                          {ft.desc}
-                        </p>
-                        <a
-                          href="#application"
-                          className="inline-flex items-center gap-1.5 font-body text-[13px] font-semibold text-white border border-white/30 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-md hover:bg-white/20 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white group/link"
-                        >
-                          Apply Now
-                          <ArrowRight
-                            size={13}
-                            aria-hidden="true"
-                            className="group-hover/link:translate-x-0.5 transition-transform duration-150"
-                          />
-                        </a>
-                      </div>
-                    </div>
-                  </motion.article>
-                );
-              })}
             </motion.div>
           </div>
         </section>
