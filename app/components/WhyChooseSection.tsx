@@ -196,7 +196,8 @@ export default function WhyChooseSection() {
             whileHover="hovered"
             transition={spring}
           >
-            <div className="flex items-center gap-2 mb-auto">
+            {/* Header */}
+            <div className="flex items-center gap-2 mb-5">
               <motion.div
                 className="w-9 h-9 rounded-full bg-white border border-mist shadow-sm flex items-center justify-center"
                 aria-hidden="true"
@@ -214,9 +215,43 @@ export default function WhyChooseSection() {
               </span>
             </div>
 
-            <div className="mt-6">
+            {/* Mini testimonial */}
+            <div className="bg-white rounded-xl border border-mist px-4 py-3.5 mb-5">
+              <p className="font-body text-[13px] text-charcoal leading-[1.6] mb-2.5">
+                &ldquo;Got approved the same day. Couldn&apos;t believe how smooth
+                the whole process was — highly recommend.&rdquo;
+              </p>
+              <div className="flex items-center gap-2.5">
+                <div className="flex -space-x-2" aria-hidden="true">
+                  {[
+                    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face&auto=format",
+                    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=face&auto=format",
+                    "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=64&h=64&fit=crop&crop=face&auto=format",
+                  ].map((src, i) => (
+                    <div
+                      key={i}
+                      className="w-6 h-6 rounded-full border-2 border-white overflow-hidden relative"
+                    >
+                      <Image
+                        src={src}
+                        alt=""
+                        fill
+                        className="object-cover"
+                        sizes="24px"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <span className="font-body text-[11px] font-semibold text-sage">
+                  James T., Auckland
+                </span>
+              </div>
+            </div>
+
+            {/* Stat + rating */}
+            <div className="mt-auto">
               <motion.div
-                className="font-heading text-[56px] font-bold text-forest-green leading-none mb-1"
+                className="font-heading text-[52px] font-bold text-forest-green leading-none mb-1"
                 variants={{ hovered: { scale: 1.05, originX: 0 } }}
                 transition={spring}
               >
