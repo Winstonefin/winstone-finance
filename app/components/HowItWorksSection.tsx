@@ -18,8 +18,7 @@ const steps = [
       "No credit check upfront",
       "Apply from any device",
     ],
-    image:
-      "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=900&h=700&fit=crop&crop=center&auto=format&q=80",
+    image: "/images/apply-online.jpg",
     imageAlt: "Person completing a finance application on a laptop",
     bg: "bg-white border border-mist",
   },
@@ -32,8 +31,7 @@ const steps = [
       "Multiple lenders compared for you",
       "No obligation to proceed",
     ],
-    image:
-      "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=900&h=700&fit=crop&crop=center&auto=format&q=80",
+    image: "/images/get-approved.avif",
     imageAlt: "Finance advisor shaking hands with a client after loan approval",
     bg: "bg-frost border border-mist",
   },
@@ -46,8 +44,7 @@ const steps = [
       "Choose your settlement date",
       "Full support throughout",
     ],
-    image:
-      "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900&h=700&fit=crop&crop=center&auto=format&q=80",
+    image: "/images/drive-away.jpg",
     imageAlt: "Premium vehicle ready for collection after finance settlement",
     bg: "bg-white border border-mist",
   },
