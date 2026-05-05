@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import FooterLegalLinks from "./FooterLegalLinks";
 
 const services = [
   { label: "Car Finance", href: "/car-finance" },
@@ -16,11 +17,6 @@ const company = [
   { label: "Reviews", href: "/#testimonials" },
 ];
 
-const legal = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Use", href: "/terms" },
-  { label: "Responsible Lending", href: "/responsible-lending" },
-];
 
 const hours = [
   { days: "Mon – Fri", time: "9:00 AM – 5:30 PM" },
@@ -214,21 +210,7 @@ export default function Footer() {
               FSP Registration No. <span className="font-semibold">FSP1012196</span>
             </p>
           </div>
-          <nav aria-label="Legal links" className="flex items-center gap-4 flex-wrap justify-center">
-            {legal.map((l, i) => (
-              <span key={l.href} className="flex items-center gap-4">
-                {i > 0 && (
-                  <span className="text-warm-white/15 text-[10px]" aria-hidden="true">·</span>
-                )}
-                <Link
-                  href={l.href}
-                  className="font-body text-[12px] text-warm-white/30 hover:text-warm-white/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-midnight rounded-sm"
-                >
-                  {l.label}
-                </Link>
-              </span>
-            ))}
-          </nav>
+          <FooterLegalLinks />
         </div>
       </div>
     </footer>

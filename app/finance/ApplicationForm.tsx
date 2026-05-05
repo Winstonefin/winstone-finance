@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef } from "react";
+import TermsModal from "@/app/components/TermsModal";
+import ResponsibleLendingModal from "@/app/components/ResponsibleLendingModal";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronDown, Check, ArrowRight, ArrowLeft, CheckCircle2, AlertCircle,
@@ -475,6 +477,8 @@ function EmploymentStep({ f, set, onEmploymentStatusChange, errors }: {
 function ReviewStep({ f, onAccept, errors }: {
   f: FormData; onAccept: (v: boolean) => void; errors: FormErrors;
 }) {
+  const [termsOpen, setTermsOpen] = useState(false);
+  const [lendingOpen, setLendingOpen] = useState(false);
   const groups = [
     {
       title: "Personal Information",
@@ -538,16 +542,27 @@ function ReviewStep({ f, onAccept, errors }: {
       ))}
 
       {/* Terms */}
+      <TermsModal isOpen={termsOpen} onClose={() => setTermsOpen(false)} />
+      <ResponsibleLendingModal isOpen={lendingOpen} onClose={() => setLendingOpen(false)} />
+
       <div className={`rounded-xl border p-5 bg-frost ${errors.acceptedTerms ? "border-red-400" : "border-mist"}`}>
         <p className="font-body text-[13px] text-sage leading-[1.65] mb-4">
           Please read and accept our{" "}
-          <a href="/terms" className="text-forest-green font-semibold hover:underline focus-visible:outline-none">
+          <button
+            type="button"
+            onClick={() => setTermsOpen(true)}
+            className="text-forest-green font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-sm"
+          >
             Terms &amp; Conditions
-          </a>{" "}
+          </button>{" "}
           and{" "}
-          <a href="/responsible-lending" className="text-forest-green font-semibold hover:underline focus-visible:outline-none">
+          <button
+            type="button"
+            onClick={() => setLendingOpen(true)}
+            className="text-forest-green font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-sm"
+          >
             Responsible Lending Policy
-          </a>{" "}
+          </button>{" "}
           before submitting your application.
         </p>
         <label className="flex items-start gap-3 cursor-pointer group">
