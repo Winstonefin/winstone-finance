@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
+import LoanCalculatorSection from "@/app/components/LoanCalculatorSection";
 import ApplicationForm from "./ApplicationForm";
 import { motion } from "framer-motion";
 import {
@@ -607,6 +608,8 @@ export default function FinancePage() {
             </motion.div>
           </div>
         </section>
+
+        <LoanCalculatorSection />
 
         {/* How It Works */}
         <section className="bg-white py-14 lg:py-24 overflow-hidden">
