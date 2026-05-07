@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import SilverFern from "./SilverFern";
 import {
   Clock,
   BadgeCheck,
@@ -39,7 +40,8 @@ const viewport = { once: true, amount: 0.25 } as const;
 
 export default function WhyChooseSection() {
   return (
-    <section id="why-choose-us" className="bg-white py-20 lg:py-28">
+    <section id="why-choose-us" className="relative bg-white py-20 lg:py-28 overflow-hidden">
+      <SilverFern className="absolute -right-24 top-1/2 -translate-y-1/2 w-[500px] lg:w-[600px] opacity-[0.05] text-forest-green pointer-events-none select-none" aria-hidden="true" />
       <div className="max-w-[1280px] mx-auto px-2 lg:px-8">
         {/* Section header */}
         <motion.div

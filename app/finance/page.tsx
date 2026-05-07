@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import LoanCalculatorSection from "@/app/components/LoanCalculatorSection";
+import SilverFern from "@/app/components/SilverFern";
 import ApplicationForm from "./ApplicationForm";
 import { motion } from "framer-motion";
 import {
@@ -76,38 +77,6 @@ const eligibility = [
   },
 ];
 
-const financeTypes = [
-  {
-    title: "Car Finance",
-    tagline: "0% Deposit Options",
-    desc: "Get behind the wheel sooner with flexible car loans tailored to your budget.",
-    image:
-      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&h=900&fit=crop&crop=center&auto=format&q=80",
-    imageAlt: "Sleek sports car on an open road",
-    icon: Car,
-    badge: "Most Popular",
-  },
-  {
-    title: "Personal Loans",
-    tagline: "Quick Approvals",
-    desc: "Home repairs, education, travel — flexible personal loans for every situation.",
-    image:
-      "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=600&h=900&fit=crop&crop=center&auto=format&q=80",
-    imageAlt: "Person reviewing personal finance on a laptop",
-    icon: Banknote,
-    badge: null,
-  },
-  {
-    title: "Insurance",
-    tagline: "Comprehensive Coverage",
-    desc: "Competitive insurance packages so you drive away with complete peace of mind.",
-    image:
-      "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&h=900&fit=crop&crop=center&auto=format&q=80",
-    imageAlt: "Adviser reviewing insurance documents with a client",
-    icon: ShieldCheck,
-    badge: null,
-  },
-];
 
 const stats = [
   { value: "1,500+", label: "Kiwis Financed", icon: Users },
@@ -419,8 +388,12 @@ export default function FinancePage() {
         {/* ══════════════════════════════════════════
             APPLICATION FORM — full-width centered
         ══════════════════════════════════════════ */}
-        <section id="application" className="bg-frost py-12 lg:py-16">
-          <div className="max-w-[760px] mx-auto px-2 lg:px-8">
+        <section id="application" className="relative bg-gradient-to-br from-forest-green/[0.07] via-frost to-frost py-12 lg:py-16 overflow-hidden">
+
+          {/* Silver fern watermark */}
+          <SilverFern className="absolute top-0 -right-16 lg:top-auto lg:bottom-0 lg:right-auto lg:-left-16 pointer-events-none select-none w-[520px] lg:w-[640px] opacity-[0.06] text-forest-green" />
+
+          <div className="relative max-w-[760px] mx-auto px-2 lg:px-8">
             {/* Section heading */}
             <motion.div
               className="text-center mb-8"

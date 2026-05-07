@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import SilverFern from "./SilverFern";
 import {
   ArrowRight,
   Star,
@@ -43,6 +44,7 @@ const ease = [0.25, 0.46, 0.45, 0.94] as const;
 export default function Hero() {
   return (
     <section className="relative min-h-screen 2xl:min-h-0 bg-gradient-to-br from-frost via-frost to-white flex flex-col pt-[68px] [overflow:clip]">
+      <SilverFern className="absolute -left-24 bottom-0 w-[420px] lg:w-[520px] opacity-[0.04] text-forest-green pointer-events-none select-none" aria-hidden="true" />
       {/* Decorative concentric rings */}
       <div
         aria-hidden="true"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import SilverFern from "./SilverFern";
 import Image from "next/image";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -100,6 +101,7 @@ export default function TestimonialsSection() {
       id="testimonials"
       className="relative bg-forest-green py-20 lg:py-28 overflow-hidden"
     >
+      <SilverFern className="absolute -left-16 bottom-0 w-[480px] lg:w-[580px] opacity-[0.07] text-warm-white pointer-events-none select-none" aria-hidden="true" />
       {/* Decorative rings — top right */}
       <div
         aria-hidden="true"
