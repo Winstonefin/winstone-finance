@@ -595,6 +595,8 @@ export default function ApplicationForm() {
   const [direction, setDirection] = useState(1);
   const [fieldErrors, setFieldErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
   const scrollToTop = () => {
@@ -653,15 +655,41 @@ export default function ApplicationForm() {
     scrollToTop();
   };
 
-  const submit = () => {
+  const submit = async () => {
     const errors = validateStep(3, form);
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       return;
     }
-    setDirection(1);
-    setSubmitted(true);
-    scrollToTop();
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const res = await fetch("/api/submit-application", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: form.firstName, lastName: form.lastName, email: form.email, phone: form.phone,
+          dob: form.dob, gender: form.gender, maritalStatus: form.maritalStatus,
+          residencyStatus: form.residencyStatus, dependents: form.dependents,
+          licenseType: form.licenseType, licenseNumber: form.licenseNumber,
+          licenseVersion: form.licenseVersion, licenseExpiry: form.licenseExpiry,
+          addressLine1: form.addressLine1, livingSituation: form.livingSituation,
+          timeAtAddressYears: form.timeAtAddressYears, timeAtAddressMonths: form.timeAtAddressMonths,
+          paymentAmount: form.paymentAmount, paymentFrequency: form.paymentFrequency,
+          employmentStatus: form.employmentStatus, weeklyEarnings: form.weeklyEarnings,
+          company: form.company, jobTitle: form.jobTitle,
+          timeAtEmployerYears: form.timeAtEmployerYears, timeAtEmployerMonths: form.timeAtEmployerMonths,
+        }),
+      });
+      if (!res.ok) throw new Error("server");
+      setDirection(1);
+      setSubmitted(true);
+      scrollToTop();
+    } catch {
+      setSubmitError("Something went wrong sending your application. Please call us on 0800 946 786 or try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const errorCount = Object.values(fieldErrors).filter(Boolean).length;
@@ -814,14 +842,38 @@ export default function ApplicationForm() {
         ) : (
           <button
             onClick={submit}
-            className="inline-flex items-center gap-2 font-body text-[14px] font-semibold text-midnight bg-gold px-6 py-3 rounded-md hover:brightness-110 transition-[filter] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 group shadow-[0_4px_16px_rgba(201,162,39,0.30)]"
+            disabled={submitting}
+            className="inline-flex items-center gap-2 font-body text-[14px] font-semibold text-midnight bg-gold px-6 py-3 rounded-md hover:brightness-110 transition-[filter] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 group shadow-[0_4px_16px_rgba(201,162,39,0.30)] disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            Submit Application
-            <ArrowRight size={14} aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform duration-200" />
+            {submitting ? (
+              <>
+                <svg className="animate-spin w-4 h-4 shrink-0 motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                </svg>
+                Sending…
+              </>
+            ) : (
+              <>
+                Submit Application
+                <ArrowRight size={14} aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform duration-200" />
+              </>
+            )}
           </button>
         )}
       </div>
 
+      {submitError && (
+        <motion.div
+          className="mt-4 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3.5"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease }}
+        >
+          <AlertCircle size={16} className="text-red-500 shrink-0 mt-0.5" aria-hidden="true" />
+          <span className="font-body text-[13px] text-red-600">{submitError}</span>
+        </motion.div>
+      )}
       <p className="font-body text-[12px] text-sage mt-4 text-center">
         *Fields marked with <span className="text-gold">*</span> are required. Your information is kept strictly confidential.
       </p>
