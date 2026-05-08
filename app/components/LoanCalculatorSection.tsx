@@ -133,7 +133,7 @@ export default function LoanCalculatorSection() {
         >
           <div className="inline-flex items-center gap-2 mb-5">
             <span className="w-6 h-[2px] rounded-full bg-gold" aria-hidden="true" />
-            <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
+            <span className="font-body text-[14px] font-semibold text-gold tracking-[0.1em] uppercase">
               Loan Calculator
             </span>
             <span className="w-6 h-[2px] rounded-full bg-gold" aria-hidden="true" />
@@ -326,8 +326,8 @@ export default function LoanCalculatorSection() {
                 Apply Now — It&apos;s Free
                 <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform duration-200" />
               </Link>
-              <p className="font-body text-[12px] text-sage/70 text-center mt-3">
-                *Indicative only. Actual rates and repayments depend on your application. Lending criteria apply.
+              <p className="font-body text-[13px] text-sage/70 text-center mt-3">
+                *Indicative only. Actual rates and repayments depend on your credit profile and applicable lending criteria.
               </p>
             </motion.div>
           </motion.div>

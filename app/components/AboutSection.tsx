@@ -67,7 +67,7 @@ export default function AboutSection() {
 
             <div className="relative w-full max-w-[560px] aspect-[3/3.8] rounded-2xl overflow-hidden shadow-[0_20px_56px_rgba(27,77,46,0.14)] z-10">
               <Image
-                src="/images/about-image.avif"
+                src="/images/why-choose-us-car.avif"
                 alt="New Zealander driving their financed vehicle on an open road"
                 fill
                 className="object-cover"
@@ -155,7 +155,7 @@ export default function AboutSection() {
                 className="w-6 h-[2px] rounded-full bg-gold"
                 aria-hidden="true"
               />
-              <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
+              <span className="font-body text-[14px] font-semibold text-gold tracking-[0.1em] uppercase">
                 Why Choose Winstone
               </span>
             </motion.div>
@@ -171,9 +171,9 @@ export default function AboutSection() {
               }}
               className="text-balance font-heading text-[34px] lg:text-[42px] font-bold text-charcoal leading-[1.12] tracking-[-0.01em] mb-5"
             >
-              More Than a Lender —{" "}
+              Financial Support Beyond Friendship,{" "}
               <span className="text-forest-green">
-                A Partner in Your Journey
+                When It Matters Most
               </span>
             </motion.h2>
 
@@ -189,9 +189,10 @@ export default function AboutSection() {
               className="font-body text-[16px] text-sage leading-[1.7] mb-8 max-w-[460px]"
             >
               At Winstone Finance, we believe getting a loan shouldn&apos;t feel
-              like an interrogation. We&apos;re a New Zealand team who takes the
-              time to understand your goals and build finance that works for
-              your life.
+              like an interview. Our dedicated New Zealand finance specialists
+              take the time to understand your needs, goals, and circumstances
+              to provide tailored finance solutions that work for your lifestyle
+              and future.
             </motion.p>
 
             <motion.ul

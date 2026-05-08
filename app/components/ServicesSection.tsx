@@ -31,15 +31,15 @@ const services = [
     imageAlt: "Person reviewing loan options on a laptop",
   },
   {
-    title: "Insurance",
+    title: "Vehicle Insurance",
     description:
       "Comprehensive coverage at competitive rates so you drive away with complete peace of mind.",
     icon: ShieldCheck,
 
     featured: false,
     badge: null,
-    image: "/images/service-insurance.jpg",
-    imageAlt: "Couple reviewing insurance documents with an advisor",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop&auto=format",
+    imageAlt: "Car protected under umbrella symbolising vehicle insurance coverage",
   },
 ];
 
@@ -75,7 +75,7 @@ export default function ServicesSection() {
               className="w-6 h-[2px] rounded-full bg-gold"
               aria-hidden="true"
             />
-            <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
+            <span className="font-body text-[14px] font-semibold text-gold tracking-[0.1em] uppercase">
               What We Offer
             </span>
             <span
@@ -86,7 +86,7 @@ export default function ServicesSection() {
           <h2 className="text-balance font-heading text-[34px] lg:text-[46px] font-bold text-charcoal leading-[1.1] tracking-[-0.01em] max-w-lg">
             Finance Solutions{" "}
             <span className="relative inline-block text-forest-green">
-              Built for Kiwis
+              Built for Everyone
               <span
                 aria-hidden="true"
                 className="absolute -bottom-1.5 left-0 right-0 h-[3px] rounded-full"
@@ -188,7 +188,7 @@ export default function ServicesSection() {
 
         {/* Bottom — secondary help text */}
         <motion.p
-          className="text-center font-body text-[14px] text-sage mt-10"
+          className="text-center font-body text-[16px] text-sage mt-10"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={viewport}

@@ -88,8 +88,8 @@ export default function Hero() {
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-green animate-pulse motion-reduce:animate-none" />
               </span>
-              <span className="font-body text-[12px] font-semibold text-forest-green tracking-[0.05em] uppercase">
-                NZ&apos;s Trusted Finance Partner
+              <span className="font-body text-[14px] font-semibold text-forest-green tracking-[0.05em] uppercase">
+                Your Trusted Finance Partner
               </span>
             </motion.div>
 
@@ -131,9 +131,7 @@ export default function Hero() {
               }}
               className="font-body text-[17px] text-sage leading-[1.7] mb-7 max-w-[440px]"
             >
-              Winstone Finance streamlines car loans, personal loans, and
-              insurance — with fast approvals and flexible terms tailored for
-              every New Zealander.
+              Winstone Finance streamlines car loans, personal loans, and vehicle insurance with fast approvals and flexible terms tailored for every New Zealander.
             </motion.p>
 
             {/* Trust checklist */}
@@ -209,11 +207,11 @@ export default function Hero() {
                 />
               </Link>
               <a
-                href="tel:0800946786"
+                href="tel:0272844006"
                 className="inline-flex items-center justify-center gap-2.5 font-body text-[15px] font-semibold text-forest-green border-[1.5px] border-forest-green/40 bg-white px-7 py-[14px] rounded-md hover:border-forest-green hover:bg-forest-green/5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2"
               >
                 <Phone size={15} aria-hidden="true" />
-                0800 946 786
+                027 88 44 006
               </a>
             </motion.div>
 
@@ -329,11 +327,11 @@ export default function Hero() {
                     Approval
                   </span>
                 </div>
-                <div className="font-heading text-[30px] font-bold text-forest-green leading-none">
-                  24hrs
+                <div className="font-heading text-[26px] font-bold text-forest-green leading-none">
+                  One Day
                 </div>
                 <div className="font-body text-[11px] text-sage mt-1">
-                  Average decision time
+                  Approval
                 </div>
                 <div
                   className="mt-3 h-[3px] w-8 rounded-full bg-gradient-to-r from-gold to-gold/40"
@@ -407,10 +405,10 @@ export default function Hero() {
                   aria-hidden="true"
                 />
                 <div>
-                  <div className="font-body text-[12px] font-semibold text-warm-white">
+                  <div className="font-body text-[14px] font-semibold text-warm-white">
                     100% NZ Based
                   </div>
-                  <div className="font-body text-[10px] text-warm-white/45">
+                  <div className="font-body text-[12px] text-warm-white/45">
                     Local team, local knowledge
                   </div>
                 </div>

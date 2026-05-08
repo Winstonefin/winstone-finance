@@ -38,9 +38,8 @@ const steps = [
   {
     number: "03",
     title: "Drive Away",
-    body: "Sign your finance agreement and collect your vehicle. We handle all lender paperwork so you can focus on the open road ahead.",
+    body: "Sign your finance agreement and collect your vehicle. We handle all hassles on your behalf, allowing you to focus confidently on the open road ahead.",
     bullets: [
-      "We handle all lender paperwork",
       "Choose your settlement date",
       "Full support throughout",
     ],
@@ -173,7 +172,7 @@ export default function HowItWorksSection() {
               className="w-6 h-[2px] rounded-full bg-gold"
               aria-hidden="true"
             />
-            <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
+            <span className="font-body text-[14px] font-semibold text-gold tracking-[0.1em] uppercase">
               3-Step Process
             </span>
             <span
