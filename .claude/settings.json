@@ -16,7 +16,14 @@
       "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"card hover elevation depth premium glassmorphism\" --domain style -n 3)",
       "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"feature grid icons layout about section\" --domain product -n 3)",
       "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"why choose us trust differentiator finance benefit cards\" --domain landing -n 4)",
-      "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"bento grid feature card trust authority stats\" --domain style -n 3)"
+      "Bash(python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"bento grid feature card trust authority stats\" --domain style -n 3)",
+      "Bash(curl -sL \"https://realfavicongenerator.net/files/e8f98aa7-232c-4b36-98d3-f350fda04abc/icon1.png\" -o \"/Users/sithum/Documents/Workspace/winstone-finance/app/icon1.png\")",
+      "Bash(curl -sL \"https://realfavicongenerator.net/files/e8f98aa7-232c-4b36-98d3-f350fda04abc/icon0.svg\" -o \"/Users/sithum/Documents/Workspace/winstone-finance/app/icon0.svg\")",
+      "Bash(curl -sL \"https://realfavicongenerator.net/files/e8f98aa7-232c-4b36-98d3-f350fda04abc/favicon.ico\" -o \"/Users/sithum/Documents/Workspace/winstone-finance/app/favicon.ico\")",
+      "Bash(curl -sL \"https://realfavicongenerator.net/files/e8f98aa7-232c-4b36-98d3-f350fda04abc/apple-icon.png\" -o \"/Users/sithum/Documents/Workspace/winstone-finance/app/apple-icon.png\")",
+      "Bash(curl -sL \"https://realfavicongenerator.net/files/e8f98aa7-232c-4b36-98d3-f350fda04abc/manifest.json\" -o \"/Users/sithum/Documents/Workspace/winstone-finance/app/manifest.json\")",
+      "Bash(curl -sL \"https://realfavicongenerator.net/files/e8f98aa7-232c-4b36-98d3-f350fda04abc/web-app-manifest-192x192.png\" -o \"/Users/sithum/Documents/Workspace/winstone-finance/public/web-app-manifest-192x192.png\")",
+      "Bash(curl -sL \"https://realfavicongenerator.net/files/e8f98aa7-232c-4b36-98d3-f350fda04abc/web-app-manifest-512x512.png\" -o \"/Users/sithum/Documents/Workspace/winstone-finance/public/web-app-manifest-512x512.png\")"
     ]
   }
 }

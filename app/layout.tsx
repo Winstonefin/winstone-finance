@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   title: "Winstone Finance — Bridge to Your Brighter Future",
   description:
     "Vehicle finance, personal loans, and insurance for New Zealanders. Fast approvals, flexible terms.",
+  appleWebApp: {
+    title: "Winstone Finance",
+  },
 };
 
 export default function RootLayout({
