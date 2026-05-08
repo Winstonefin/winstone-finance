@@ -686,7 +686,7 @@ export default function ApplicationForm() {
       setSubmitted(true);
       scrollToTop();
     } catch {
-      setSubmitError("Something went wrong sending your application. Please call us on 0800 946 786 or try again.");
+      setSubmitError("Something went wrong sending your application. Please call us on 027 88 44 006 or try again.");
     } finally {
       setSubmitting(false);
     }

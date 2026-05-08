@@ -30,7 +30,7 @@ const ease = [0.25, 0.46, 0.45, 0.94] as const;
 const viewport = { once: true, amount: 0.18 } as const;
 
 const benefits = [
-  "Fast 24-hour approval decisions",
+  "One Day Approval — fast decisions",
   "0% deposit options available",
   "100% NZ-based team, no overseas call centres",
   "No hidden fees — ever",
@@ -80,7 +80,7 @@ const eligibility = [
 
 const stats = [
   { value: "1,500+", label: "Kiwis Financed", icon: Users },
-  { value: "24hrs", label: "Avg. Approval Time", icon: Clock },
+  { value: "1 Day", label: "Avg. Approval Time", icon: Clock },
   { value: "0%", label: "Deposit Options", icon: BadgeCheck },
   { value: "98%", label: "Satisfaction Rate", icon: Star },
 ];
@@ -105,7 +105,7 @@ const howItWorks = [
   {
     number: "03",
     title: "Drive Away",
-    desc: "Sign your agreement and collect your vehicle — it's really that simple.",
+    desc: "We handle all hassles on your behalf, allowing you to focus confidently on the open road ahead.",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&h=500&fit=crop&crop=center&auto=format&q=80",
     imageAlt: "Happy customer driving away in their new car",
@@ -175,7 +175,7 @@ export default function FinancePage() {
                   className="w-6 h-[2px] rounded-full bg-gold"
                   aria-hidden="true"
                 />
-                <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
+                <span className="font-body text-[14px] font-semibold text-gold tracking-[0.1em] uppercase">
                   Finance Application
                 </span>
                 <span
@@ -335,7 +335,7 @@ export default function FinancePage() {
         <section className="bg-white py-10 border-y border-mist">
           <div className="max-w-[1280px] mx-auto px-2 lg:px-8">
             <motion.p
-              className="text-center font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase mb-5"
+              className="text-center font-body text-[14px] font-semibold text-gold tracking-[0.1em] uppercase mb-5"
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewport}
@@ -407,7 +407,7 @@ export default function FinancePage() {
                   className="w-6 h-[2px] rounded-full bg-gold"
                   aria-hidden="true"
                 />
-                <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
+                <span className="font-body text-[14px] font-semibold text-gold tracking-[0.1em] uppercase">
                   Apply Now
                 </span>
                 <span
@@ -491,7 +491,7 @@ export default function FinancePage() {
               </span>
               <div className="flex items-center gap-5">
                 <a
-                  href="tel:0800946786"
+                  href="tel:0272844006"
                   className="inline-flex items-center gap-1.5 group focus-visible:outline-none"
                 >
                   <Phone
@@ -500,7 +500,7 @@ export default function FinancePage() {
                     aria-hidden="true"
                   />
                   <span className="font-body text-[13px] font-semibold text-charcoal group-hover:text-forest-green transition-colors duration-150">
-                    0800 946 786
+                    027 88 44 006
                   </span>
                 </a>
                 <a
@@ -599,7 +599,7 @@ export default function FinancePage() {
                   className="w-6 h-[2px] rounded-full bg-gold"
                   aria-hidden="true"
                 />
-                <span className="font-body text-[11px] font-semibold text-gold tracking-[0.1em] uppercase">
+                <span className="font-body text-[14px] font-semibold text-gold tracking-[0.1em] uppercase">
                   Simple Process
                 </span>
                 <span
